@@ -1,0 +1,75 @@
+.register-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background-color: whitesmoke;
+}
+
+.register-page .register-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 32px;
+  border: 1px solid lightgray;
+  border-radius: 8px;
+  background-color: white;
+  box-shadow: 0 2px 10px lightgray;
+}
+
+.register-card h1 {
+  margin: 0 0 20px;
+  font-size: 26px;
+  text-align: center;
+  color: black;
+}
+
+.register-card .register-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.register-form .register-error {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid red;
+  border-radius: 6px;
+  color: red;
+  background-color: white;
+}
+
+.register-form .register-success {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid green;
+  border-radius: 6px;
+  color: darkgreen;
+  background-color: white;
+}
+
+.register-card .register-link {
+  color: blue;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-card .register-link:hover {
+  color: darkblue;
+  text-decoration: underline;
+}
+
+.register-card .register-footer {
+  margin: 16px 0 0;
+  text-align: center;
+  color: gray;
+}
+
+@media (max-width: 480px) {
+  .register-page {
+    padding: 16px;
+  }
+
+  .register-page .register-card {
+    padding: 20px;
+  }
+}

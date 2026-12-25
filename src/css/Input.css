@@ -1,0 +1,37 @@
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.input-group .input-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: black;
+}
+
+.input-group .input-field {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid gray;
+  border-radius: 6px;
+  font: inherit;
+  color: black;
+  background-color: white;
+}
+
+.input-group .input-field::placeholder {
+  color: gray;
+}
+
+.input-group .input-field:focus {
+  outline: 2px solid blue;
+  outline-offset: 1px;
+  border-color: blue;
+}
+
+.input-group .input-field:disabled {
+  background-color: lightgray;
+  cursor: not-allowed;
+}

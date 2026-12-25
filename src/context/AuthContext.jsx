@@ -1,0 +1,131 @@
+import { createContext, useState, useEffect } from 'react'
+
+let USER_SESSION_KEY = 'civicpulse_user'
+let REGISTERED_USERS_KEY = 'civicpulse_users'
+
+export let AuthContext = createContext()
+
+function readStoredUser() {
+  let storedUser = localStorage.getItem(USER_SESSION_KEY)
+
+  if (!storedUser) {
+    return null
+  }
+
+  try {
+    return JSON.parse(storedUser)
+  } catch {
+    return null
+  }
+}
+
+function readRegisteredUsers() {
+  let storedUsers = localStorage.getItem(REGISTERED_USERS_KEY)
+
+  if (!storedUsers) {
+    return []
+  }
+
+  try {
+    let parsedUsers = JSON.parse(storedUsers)
+    return Array.isArray(parsedUsers) ? parsedUsers : []
+  } catch {
+    return []
+  }
+}
+
+export function AuthProvider({ children }) {
+  let [user, setUser] = useState(() => readStoredUser())
+
+  useEffect(() => {
+    if (user) {
+      localStorage.setItem(USER_SESSION_KEY, JSON.stringify(user))
+    } else {
+      localStorage.removeItem(USER_SESSION_KEY)
+    }
+  }, [user])
+
+  let login = (email, password) => {
+    let normalizedEmail = String(email || '').trim().toLowerCase()
+    let registeredUsers = readRegisteredUsers()
+    let matchedUser = registeredUsers.find(
+      (registeredUser) =>
+        String(registeredUser.email || '').trim().toLowerCase() === normalizedEmail &&
+        registeredUser.password === password,
+    )
+
+    if (!matchedUser) {
+      return { success: false, error: 'Invalid email or password.' }
+    }
+
+    let loggedInUser = {
+      id: matchedUser.id,
+      name: matchedUser.name,
+      email: matchedUser.email,
+      role: matchedUser.role,
+    }
+
+    setUser(loggedInUser)
+    return { success: true, user: loggedInUser }
+  }
+
+  let register = (userData) => {
+    let name = String(userData?.name || '').trim()
+    let email = String(userData?.email || '').trim().toLowerCase()
+    let password = userData?.password || ''
+
+    if (!name || !email || !password) {
+      return { success: false, error: 'Name, email and password are required.' }
+    }
+
+    let registeredUsers = readRegisteredUsers()
+    let emailExists = registeredUsers.some(
+      (registeredUser) =>
+        String(registeredUser.email || '').trim().toLowerCase() === email,
+    )
+
+    if (emailExists) {
+      return { success: false, error: 'This email is already registered.' }
+    }
+
+    let newUser = {
+      id: Date.now(),
+      name: name,
+      email: email,
+      password: password,
+      role: 'citizen',
+    }
+
+    let updatedUsers = [...registeredUsers, newUser]
+    localStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify(updatedUsers))
+
+    return {
+      success: true,
+      user: {
+        id: newUser.id,
+        name: newUser.name,
+        email: newUser.email,
+        role: newUser.role,
+      },
+    }
+  }
+
+  let logout = () => {
+    setUser(null)
+    localStorage.removeItem(USER_SESSION_KEY)
+  }
+
+  let isAuthenticated = Boolean(user)
+
+  let authValue = {
+    user,
+    login,
+    register,
+    logout,
+    isAuthenticated,
+  }
+
+  return (
+    <AuthContext.Provider value={authValue}>{children}</AuthContext.Provider>
+  )
+}

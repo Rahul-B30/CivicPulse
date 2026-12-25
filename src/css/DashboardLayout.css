@@ -1,0 +1,29 @@
+.dashboard-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: whitesmoke;
+}
+
+.dashboard-layout .dashboard-body {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+}
+
+.dashboard-body .dashboard-content {
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+  background-color: whitesmoke;
+}
+
+@media (max-width: 768px) {
+  .dashboard-layout .dashboard-body {
+    flex-direction: column;
+  }
+
+  .dashboard-body .dashboard-content {
+    padding: 16px;
+  }
+}
