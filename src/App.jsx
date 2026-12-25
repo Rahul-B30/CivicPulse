@@ -1,14 +1,37 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext.jsx'
+import ProtectedRoute from './routes/ProtectedRoute.jsx'
+import DashboardLayout from './components/layouts/DashboardLayout.jsx'
 import Login from './pages/auth/Login.jsx'
 import Register from './pages/auth/Register.jsx'
+import Dashboard from './pages/citizen/Dashboard.jsx'
+import ComplaintForm from './pages/citizen/ComplaintForm.jsx'
+import ComplaintList from './pages/citizen/ComplaintList.jsx'
+import ComplaintDetails from './pages/citizen/ComplaintDetails.jsx'
+import ComplaintMap from './pages/citizen/ComplaintMap.jsx'
 import './App.css'
 
-function CitizenDashboard() {
+function AdminDashboard() {
   return (
-    <main className="dashboard-placeholder">
-      <h1>Citizen Dashboard</h1>
-    </main>
+    <DashboardLayout>
+      <h1>Admin Dashboard</h1>
+    </DashboardLayout>
+  )
+}
+
+function OfficerDashboard() {
+  return (
+    <DashboardLayout>
+      <h1>Officer Dashboard</h1>
+    </DashboardLayout>
+  )
+}
+
+function CitizenComplaintMap() {
+  return (
+    <DashboardLayout>
+      <ComplaintMap />
+    </DashboardLayout>
   )
 }
 
@@ -21,7 +44,22 @@ function App() {
             <Route path="/" element={<Login />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            <Route path="/dashboard" element={<CitizenDashboard />} />
+
+            <Route element={<ProtectedRoute allowedRoles={['citizen']} />}>
+              <Route path="/dashboard" element={<DashboardLayout><Dashboard /></DashboardLayout>} />
+              <Route path="/complaints/new" element={<ComplaintForm />} />
+              <Route path="/complaints" element={<ComplaintList />} />
+              <Route path="/complaints/map" element={<CitizenComplaintMap />} />
+              <Route path="/complaints/:id" element={<ComplaintDetails />} />
+            </Route>
+
+            <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+              <Route path="/admin" element={<AdminDashboard />} />
+            </Route>
+
+            <Route element={<ProtectedRoute allowedRoles={['officer']} />}>
+              <Route path="/officer" element={<OfficerDashboard />} />
+            </Route>
           </Routes>
         </div>
       </BrowserRouter>

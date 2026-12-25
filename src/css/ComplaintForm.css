@@ -1,0 +1,97 @@
+.complaint-form-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background-color: whitesmoke;
+}
+
+.complaint-form-page .complaint-form-card {
+  width: 100%;
+  max-width: 560px;
+  padding: 32px;
+  border: 1px solid lightgray;
+  border-radius: 8px;
+  background-color: white;
+  box-shadow: 0 2px 10px lightgray;
+}
+
+.complaint-form-card h1 {
+  margin: 0 0 20px;
+  font-size: 26px;
+  text-align: center;
+  color: black;
+}
+
+.complaint-form-card .complaint-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.complaint-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-group .form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: black;
+}
+
+.form-group .form-field {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid gray;
+  border-radius: 6px;
+  font: inherit;
+  color: black;
+  background-color: white;
+}
+
+.form-group .form-field:focus {
+  outline: 2px solid blue;
+  outline-offset: 1px;
+  border-color: blue;
+}
+
+.form-group textarea.form-field {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.complaint-form .complaint-form-status {
+  margin: 0 0 12px;
+  color: blue;
+}
+
+.complaint-form .complaint-form-error {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid red;
+  border-radius: 6px;
+  color: red;
+  background-color: white;
+}
+
+.complaint-form .complaint-form-success {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid green;
+  border-radius: 6px;
+  color: darkgreen;
+  background-color: white;
+}
+
+@media (max-width: 480px) {
+  .complaint-form-page {
+    padding: 16px;
+  }
+
+  .complaint-form-page .complaint-form-card {
+    padding: 20px;
+  }
+}

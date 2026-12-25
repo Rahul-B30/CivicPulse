@@ -1,0 +1,166 @@
+.citizen-dashboard {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.citizen-dashboard .dashboard-header {
+  margin-bottom: 24px;
+}
+
+.citizen-dashboard .dashboard-header h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  color: black;
+}
+
+.citizen-dashboard .dashboard-greeting {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  color: blue;
+}
+
+.citizen-dashboard .dashboard-welcome {
+  margin: 0;
+  color: gray;
+}
+
+.citizen-dashboard .summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summary-grid .summary-card {
+  text-align: center;
+}
+
+.summary-card .summary-value {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: blue;
+}
+
+.citizen-dashboard .recent-activities {
+  padding: 20px;
+  border: 1px solid lightgray;
+  border-radius: 8px;
+  background-color: white;
+}
+
+.recent-activities h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: black;
+}
+
+.recent-activities .empty-state {
+  margin: 0;
+  color: gray;
+}
+
+.recent-activities .activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.activity-list .activity-item {
+  padding: 16px;
+  border: 1px solid lightgray;
+  border-radius: 8px;
+  background-color: whitesmoke;
+}
+
+.activity-item h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: black;
+}
+
+.activity-item p {
+  margin: 0 0 8px;
+  color: gray;
+}
+
+.activity-item small {
+  color: blue;
+}
+
+.citizen-dashboard .recent-complaints {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid lightgray;
+  border-radius: 8px;
+  background-color: white;
+}
+
+.recent-complaints h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: black;
+}
+
+.recent-complaints .complaint-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.complaint-list .complaint-item {
+  padding: 16px;
+  border: 1px solid lightgray;
+  border-radius: 8px;
+  background-color: whitesmoke;
+}
+
+.complaint-item h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: blue;
+}
+
+.complaint-item p {
+  margin: 0 0 8px;
+  color: gray;
+}
+
+.complaint-item .complaint-priority,
+.complaint-item .complaint-status {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.complaint-item .complaint-priority.high {
+  background-color: mistyrose;
+  color: red;
+}
+
+.complaint-item .complaint-status.reported {
+  background-color: lightyellow;
+  color: darkorange;
+}
+
+@media (max-width: 768px) {
+  .citizen-dashboard .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .citizen-dashboard .dashboard-header h1 {
+    font-size: 26px;
+  }
+
+  .citizen-dashboard .recent-activities,
+  .citizen-dashboard .recent-complaints {
+    padding: 16px;
+  }
+}

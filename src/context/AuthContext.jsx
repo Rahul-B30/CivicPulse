@@ -34,7 +34,48 @@ function readRegisteredUsers() {
   }
 }
 
+function createTestUsers() {
+  if (!import.meta.env.DEV) {
+    return
+  }
+
+  let registeredUsers = readRegisteredUsers()
+
+  let testUsers = [
+    {
+      id: 1001,
+      name: 'Admin Test',
+      email: 'admin@civicpulse.com',
+      password: 'admin123',
+      role: 'admin',
+    },
+    {
+      id: 1002,
+      name: 'Officer Test',
+      email: 'officer@civicpulse.com',
+      password: 'officer123',
+      role: 'officer',
+    },
+  ]
+
+  testUsers.forEach((testUser) => {
+    let emailExists = registeredUsers.some(
+      (registeredUser) => registeredUser.email === testUser.email,
+    )
+
+    if (!emailExists) {
+      registeredUsers.push(testUser)
+    }
+  })
+
+  localStorage.setItem(
+    REGISTERED_USERS_KEY,
+    JSON.stringify(registeredUsers),
+  )
+}
+
 export function AuthProvider({ children }) {
+  createTestUsers()
   let [user, setUser] = useState(() => readStoredUser())
 
   useEffect(() => {

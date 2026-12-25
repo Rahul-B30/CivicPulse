@@ -1,0 +1,49 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Student",
+      "email": "student@example.com",
+      "role": "citizen"
+    }
+  ],
+  "complaints": [
+    {
+      "id": "101",
+      "title": "Damaged roads",
+      "description": "Road needs repair",
+      "category": "Road",
+      "priority": "high",
+      "status": "reported",
+      "userId": "1798152670903",
+      "assignedTo": null,
+      "votes": 12,
+      "latitude": 17.385,
+      "longitude": 78.4867,
+      "location": "Hyderabad"
+    }
+  ],
+  "comments": [],
+  "notifications": [],
+  "officers": [],
+  "bookmarks": [],
+  "activityLogs": [
+    {
+      "id": "1",
+      "userId": "1798152670903",
+      "complaintId": "101",
+      "action": "Complaint submitted",
+      "description": "You submitted a complaint about a damaged road.",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "2",
+      "userId": "1",
+      "complaintId": "101",
+      "action": "Complaint status updated",
+      "description": "Your damaged road complaint is being reviewed.",
+      "date": "2026-12-26"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
