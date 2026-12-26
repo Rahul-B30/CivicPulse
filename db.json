@@ -14,15 +14,17 @@
       "description": "Road needs repair",
       "category": "Roads",
       "priority": "high",
-      "status": "reported",
+      "status": "resolved",
       "userId": "1798152670903",
-      "assignedTo": null,
+      "assignedTo": "1002",
       "votes": 12,
       "latitude": 17.385,
       "longitude": 78.4867,
-      "location": "Koti, Hyderabad"
+      "location": "Koti, Hyderabad",
+      "resolutionNotes": "The damaged road has been repaired, and the potholes have been filled. The road is now safe for vehicles."
     },
     {
+      "id": "102",
       "title": "Pothole on main road",
       "category": "Roads",
       "description": "There is a large pothole on the road causing difficulty for vehicles and pedestrians.",
@@ -30,13 +32,13 @@
       "location": "HITEC City, Hyderabad",
       "latitude": 17.4435,
       "longitude": 78.3772,
-      "status": "reported",
+      "status": "in progress",
       "userId": 1798152670903,
-      "assignedTo": null,
-      "votes": 0,
-      "id": "vJ41M_h6c28"
+      "assignedTo": "1002",
+      "votes": 0
     },
     {
+      "id": "103",
       "title": "Road Pothole",
       "category": "Roads",
       "description": "There is a big pothole on the road near Sector 14, Gurugram. Please repair it.",
@@ -44,13 +46,13 @@
       "location": "Sector 14, Gurugram, Haryana",
       "latitude": 28.4665,
       "longitude": 77.0333,
-      "status": "reported",
+      "status": "in progress",
       "userId": 1798152670903,
       "assignedTo": null,
-      "votes": 0,
-      "id": "vGFZ_bpsekY"
+      "votes": 0
     },
     {
+      "id": "104",
       "title": "Broken Streetlight",
       "category": "Electricity",
       "description": "The streetlight near the main road is not working, making the area dark at night.",
@@ -61,27 +63,33 @@
       "status": "reported",
       "userId": 1798152670903,
       "assignedTo": null,
-      "votes": 0,
-      "id": "G3UzVtymW9o"
+      "votes": 0
     },
     {
+      "id": "105",
       "title": "Garbage Overflow",
       "category": "Garbage",
       "description": "Garbage is overflowing from the dustbin.",
       "priority": "medium",
       "location": "IMT Manesar, Gurugram",
-      "latitude": 28.3650,
-      "longitude": 76.9360,
+      "latitude": 28.365,
+      "longitude": 76.936,
       "status": "reported",
       "userId": 1798152670903,
       "assignedTo": null,
-      "votes": 0,
-      "id": "qnAvB5hUKuo"
+      "votes": 0
     }
   ],
   "comments": [],
   "notifications": [],
-  "officers": [],
+  "officers": [
+    {
+      "id": "1002",
+      "name": "Field Officer",
+      "email": "officer@civicpulse.com",
+      "role": "officer"
+    }
+  ],
   "bookmarks": [],
   "activityLogs": [
     {

@@ -84,6 +84,20 @@
   width: 100%;
 }
 
+.admin-complaints-page .admin-complaints-view-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.admin-complaints-view-toggle .btn {
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
 .admin-complaints-page .admin-complaints-empty {
   text-align: center;
 }
@@ -97,6 +111,14 @@
   padding: 16px;
 }
 
+.admin-complaints-page .admin-complaints-board-error {
+  margin-bottom: 16px;
+}
+
+.admin-complaints-page .admin-complaints-board-card {
+  padding: 16px;
+}
+
 .admin-complaints-table-card .admin-complaints-table-wrapper {
   width: 100%;
   overflow-x: auto;
@@ -104,13 +126,13 @@
 
 .admin-complaints-table-wrapper .admin-complaints-table {
   width: 100%;
-  min-width: 800px;
+  min-width: 1050px;
   border-collapse: collapse;
   font-size: 14px;
 }
 
 .admin-complaints-table th {
-  padding: 12px 10px;
+  padding: 8px 8px;
   border-bottom: 1px solid lightgray;
   text-align: left;
   font-weight: 600;
@@ -119,10 +141,19 @@
 }
 
 .admin-complaints-table td {
-  padding: 12px 10px;
+  padding: 8px 8px;
   border-bottom: 1px solid lightgray;
   vertical-align: top;
   color: black;
+}
+
+.admin-complaints-table td:last-child {
+  padding-left: 20px;
+}
+
+.admin-complaints-table .admin-complaints-assignment-cell {
+  width: 170px;
+  min-width: 170px;
 }
 
 .admin-complaints-table tbody tr:hover {
@@ -154,6 +185,14 @@
   }
 
   .admin-complaints-page .admin-complaints-table-card {
+    padding: 12px;
+  }
+
+  .admin-complaints-page .admin-complaints-view-toggle {
+    justify-content: flex-start;
+  }
+
+  .admin-complaints-page .admin-complaints-board-card {
     padding: 12px;
   }
 }

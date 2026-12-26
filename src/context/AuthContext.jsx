@@ -44,14 +44,14 @@ function createTestUsers() {
   let testUsers = [
     {
       id: 1001,
-      name: 'Admin Test',
+      name: 'Admin',
       email: 'admin@civicpulse.com',
       password: 'admin123',
       role: 'admin',
     },
     {
       id: 1002,
-      name: 'Officer Test',
+      name: 'Field Officer',
       email: 'officer@civicpulse.com',
       password: 'officer123',
       role: 'officer',

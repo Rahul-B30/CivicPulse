@@ -1,0 +1,82 @@
+.complaint-assignment {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 150px;
+  min-width: 150px;
+}
+
+.complaint-assignment .complaint-assignment-current {
+  margin: 0;
+  font-size: 12px;
+  color: black;
+}
+
+.complaint-assignment .complaint-assignment-current strong {
+  color: blue;
+}
+
+.complaint-assignment .complaint-assignment-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.complaint-assignment .complaint-assignment-form .complaint-assignment-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: black;
+}
+
+.complaint-assignment .complaint-assignment-form .complaint-assignment-select {
+  width: 150px;
+  height: 30px;
+  box-sizing: border-box;
+  padding: 5px 8px;
+  border: 1px solid gray;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  color: black;
+  background-color: white;
+}
+
+.complaint-assignment .complaint-assignment-form .complaint-assignment-select:focus {
+  outline: 2px solid blue;
+  outline-offset: 1px;
+  border-color: blue;
+}
+
+.complaint-assignment .complaint-assignment-form .complaint-assignment-select:disabled {
+  background-color: lightgray;
+  cursor: not-allowed;
+}
+
+.complaint-assignment .complaint-assignment-form .btn {
+  width: 150px;
+  height: 30px;
+  box-sizing: border-box;
+  padding: 5px 10px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.complaint-assignment .complaint-assignment-status {
+  margin: 0;
+  font-size: 12px;
+  color: blue;
+}
+
+.complaint-assignment .complaint-assignment-success {
+  margin: 0;
+  font-size: 12px;
+  color: darkgreen;
+}
+
+.complaint-assignment .complaint-assignment-error {
+  margin: 0;
+  font-size: 12px;
+  color: red;
+}

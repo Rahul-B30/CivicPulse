@@ -1,0 +1,79 @@
+.complaint-status-priority {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 150px;
+  min-width: 150px;
+}
+
+.complaint-status-priority .complaint-status-priority-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.complaint-status-priority .complaint-status-priority-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.complaint-status-priority .complaint-status-priority-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: black;
+}
+
+.complaint-status-priority .complaint-status-priority-select {
+  width: 150px;
+  height: 30px;
+  box-sizing: border-box;
+  padding: 5px 8px;
+  border: 1px solid gray;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  color: black;
+  background-color: white;
+}
+
+.complaint-status-priority .complaint-status-priority-select:focus {
+  outline: 2px solid blue;
+  outline-offset: 1px;
+  border-color: blue;
+}
+
+.complaint-status-priority .complaint-status-priority-select:disabled {
+  background-color: lightgray;
+  cursor: not-allowed;
+}
+
+.complaint-status-priority .complaint-status-priority-form .btn {
+  width: 150px;
+  height: 30px;
+  box-sizing: border-box;
+  padding: 5px 10px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.complaint-status-priority .complaint-status-priority-status {
+  margin: 0;
+  font-size: 12px;
+  color: blue;
+}
+
+.complaint-status-priority .complaint-status-priority-success {
+  margin: 0;
+  font-size: 12px;
+  color: darkgreen;
+}
+
+.complaint-status-priority .complaint-status-priority-error {
+  margin: 0;
+  font-size: 12px;
+  color: red;
+}
