@@ -1,0 +1,113 @@
+.admin-dashboard {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.admin-dashboard .admin-dashboard-header {
+  margin-bottom: 24px;
+}
+
+.admin-dashboard .admin-dashboard-header h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  color: black;
+}
+
+.admin-dashboard .admin-dashboard-description {
+  margin: 0;
+  color: gray;
+}
+
+.admin-dashboard .admin-dashboard-status {
+  margin: 0;
+  color: gray;
+}
+
+.admin-dashboard .admin-dashboard-error {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid red;
+  border-radius: 6px;
+  color: red;
+  background-color: mistyrose;
+}
+
+.admin-dashboard .admin-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-summary-grid .admin-stat-card {
+  text-align: center;
+}
+
+.admin-stat-card .admin-stat-value {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: blue;
+}
+
+.admin-dashboard .admin-recent-complaints {
+  padding: 20px;
+  border: 1px solid lightgray;
+  border-radius: 8px;
+  background-color: white;
+}
+
+.admin-recent-complaints h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: black;
+}
+
+.admin-recent-complaints .admin-empty-state {
+  margin: 0;
+  color: gray;
+}
+
+.admin-recent-complaints .admin-complaint-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-complaint-list .admin-complaint-item {
+  padding: 16px;
+  border: 1px solid lightgray;
+  border-radius: 8px;
+  background-color: whitesmoke;
+}
+
+.admin-complaint-item h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: blue;
+}
+
+.admin-complaint-item p {
+  margin: 0 0 8px;
+  color: gray;
+}
+
+.admin-complaint-item p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .admin-dashboard .admin-dashboard-header h1 {
+    font-size: 26px;
+  }
+
+  .admin-dashboard .admin-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-dashboard .admin-recent-complaints {
+    padding: 16px;
+  }
+}

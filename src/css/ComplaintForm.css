@@ -29,6 +29,10 @@
   flex-direction: column;
 }
 
+.complaint-form .location-picker {
+  margin-bottom: 16px;
+}
+
 .complaint-form .form-group {
   display: flex;
   flex-direction: column;

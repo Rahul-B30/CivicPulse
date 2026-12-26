@@ -9,15 +9,9 @@ import ComplaintForm from './pages/citizen/ComplaintForm.jsx'
 import ComplaintList from './pages/citizen/ComplaintList.jsx'
 import ComplaintDetails from './pages/citizen/ComplaintDetails.jsx'
 import ComplaintMap from './pages/citizen/ComplaintMap.jsx'
+import AdminDashboard from './pages/admin/AdminDashboard.jsx'
+import AdminComplaints from './pages/admin/AdminComplaints.jsx'
 import './App.css'
-
-function AdminDashboard() {
-  return (
-    <DashboardLayout>
-      <h1>Admin Dashboard</h1>
-    </DashboardLayout>
-  )
-}
 
 function OfficerDashboard() {
   return (
@@ -55,6 +49,7 @@ function App() {
 
             <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
               <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/admin/complaints" element={<AdminComplaints />} />
             </Route>
 
             <Route element={<ProtectedRoute allowedRoles={['officer']} />}>

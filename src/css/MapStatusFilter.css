@@ -1,0 +1,27 @@
+.map-status-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.map-status-filter .map-status-filter-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: black;
+}
+
+.map-status-filter .map-status-filter-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid gray;
+  border-radius: 6px;
+  font: inherit;
+  color: black;
+  background-color: white;
+}
+
+.map-status-filter .map-status-filter-select:focus {
+  outline: 2px solid blue;
+  outline-offset: 1px;
+  border-color: blue;
+}

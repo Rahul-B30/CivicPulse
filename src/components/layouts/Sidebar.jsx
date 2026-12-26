@@ -51,7 +51,7 @@ function Sidebar() {
         <ul className="sidebar-list">
           {navItems.map((item) => (
             <li key={item.path} className="sidebar-item">
-              <NavLink to={item.path} className={getLinkClass}>
+              <NavLink to={item.path}end className={getLinkClass}>
                 {item.label}
               </NavLink>
             </li>

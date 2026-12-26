@@ -3,6 +3,7 @@ import { AuthContext } from '../../context/AuthContext'
 import api from '../../services/api.js'
 import Input from '../../components/common/Input'
 import Button from '../../components/common/Button'
+import LocationPicker from '../../components/forms/LocationPicker'
 import '../../css/ComplaintForm.css'
 
 function ComplaintForm() {
@@ -12,9 +13,16 @@ function ComplaintForm() {
   let [description, setDescription] = useState('')
   let [priority, setPriority] = useState('')
   let [location, setLocation] = useState('')
+  let [latitude, setLatitude] = useState(null)
+  let [longitude, setLongitude] = useState(null)
   let [loading, setLoading] = useState(false)
   let [successMessage, setSuccessMessage] = useState('')
   let [errorMessage, setErrorMessage] = useState('')
+
+  let handleLocationSelect = (coordinates) => {
+    setLatitude(coordinates.latitude)
+    setLongitude(coordinates.longitude)
+  }
 
   let handleSubmit = (event) => {
     event.preventDefault()
@@ -41,6 +49,8 @@ function ComplaintForm() {
       description: trimmedDescription,
       priority: priority.toLowerCase(),
       location: trimmedLocation,
+      latitude: latitude,
+      longitude: longitude,
       status: 'reported',
       userId: user.id,
       assignedTo: null,
@@ -58,6 +68,8 @@ function ComplaintForm() {
         setDescription('')
         setPriority('')
         setLocation('')
+        setLatitude(null)
+        setLongitude(null)
       })
       .catch(() => {
         setErrorMessage('Failed to submit complaint. Please try again.')
@@ -149,6 +161,8 @@ function ComplaintForm() {
             placeholder="Enter the location or address of the issue"
             required
           />
+
+          <LocationPicker onLocationSelect={handleLocationSelect} />
 
           {loading && <p className="complaint-form-status">Submitting complaint...</p>}
           {errorMessage && <p className="complaint-form-error">{errorMessage}</p>}

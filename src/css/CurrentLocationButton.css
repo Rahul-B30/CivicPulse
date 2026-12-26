@@ -1,0 +1,49 @@
+.current-location-button {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.current-location-button .current-location-button-action {
+  width: fit-content;
+  padding: 10px 16px;
+  border: 1px solid blue;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  color: white;
+  background-color: blue;
+  cursor: pointer;
+}
+
+.current-location-button .current-location-button-action:hover {
+  border-color: darkblue;
+  background-color: darkblue;
+}
+
+.current-location-button .current-location-button-action:disabled {
+  border-color: gray;
+  color: white;
+  background-color: gray;
+  cursor: not-allowed;
+}
+
+.current-location-button .current-location-button-status {
+  margin: 0;
+  color: blue;
+}
+
+.current-location-button .current-location-button-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid red;
+  border-radius: 6px;
+  color: red;
+  background-color: white;
+}
+
+@media (max-width: 480px) {
+  .current-location-button .current-location-button-action {
+    width: 100%;
+  }
+}

@@ -1,0 +1,33 @@
+.nearby-complaints-filter {
+  display: flex;
+}
+
+.nearby-complaints-filter .nearby-complaints-filter-button {
+  width: fit-content;
+  padding: 10px 16px;
+  border: 1px solid blue;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  color: white;
+  background-color: blue;
+  cursor: pointer;
+}
+
+.nearby-complaints-filter .nearby-complaints-filter-button:hover {
+  border-color: darkblue;
+  background-color: darkblue;
+}
+
+.nearby-complaints-filter .nearby-complaints-filter-button:disabled {
+  border-color: gray;
+  color: white;
+  background-color: gray;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .nearby-complaints-filter .nearby-complaints-filter-button {
+    width: 100%;
+  }
+}
