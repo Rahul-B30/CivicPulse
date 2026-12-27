@@ -1,0 +1,52 @@
+.field-officer-performance {
+  margin-top: 24px;
+}
+
+.field-officer-performance .field-officer-performance-chart {
+  width: 100%;
+  min-height: 320px;
+}
+
+.field-officer-performance .field-officer-performance-empty {
+  margin: 0;
+  color: gray;
+}
+
+.field-officer-performance .field-officer-performance-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.field-officer-performance-list .field-officer-performance-list-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid lightgray;
+  color: black;
+}
+
+.field-officer-performance-list-item strong {
+  min-width: 140px;
+}
+
+.field-officer-performance-list-item span {
+  color: gray;
+}
+
+.field-officer-performance-tooltip {
+  padding: 8px 12px;
+  border: 1px solid lightgray;
+  border-radius: 6px;
+  background-color: white;
+  color: black;
+}
+
+.field-officer-performance-tooltip p {
+  margin: 0 0 4px;
+}
+
+.field-officer-performance-tooltip p:last-child {
+  margin-bottom: 0;
+}

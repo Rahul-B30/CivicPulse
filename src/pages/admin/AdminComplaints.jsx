@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
+import { AuthContext } from '../../context/AuthContext.jsx'
 import DashboardLayout from '../../components/layouts/DashboardLayout'
 import Button from '../../components/common/Button'
 import Card from '../../components/common/Card'
@@ -9,6 +10,10 @@ import ComplaintKanbanBoard from '../../components/admin/ComplaintKanbanBoard'
 import BulkComplaintUpdates from '../../components/admin/BulkComplaintUpdates'
 import ComplaintHistoryManager from '../../components/admin/ComplaintHistoryManager'
 import api from '../../services/api.js'
+import {
+  notifyComplaintAssigned,
+  notifyComplaintStatusChanged,
+} from '../../features/notifications/notificationService.js'
 import '../../css/AdminComplaints.css'
 
 function normalizeStatus(value) {
@@ -19,6 +24,7 @@ function normalizeStatus(value) {
 }
 
 function AdminComplaints() {
+  let { user } = useContext(AuthContext)
   let [complaints, setComplaints] = useState([])
   let [officers, setOfficers] = useState([])
   let [loading, setLoading] = useState(true)
@@ -93,6 +99,46 @@ function AdminComplaints() {
     )
   }
 
+  let notifyComplaintChanges = (
+    previousComplaint,
+    updatedComplaint,
+    changes,
+  ) => {
+    let changesData =
+      changes && typeof changes === 'object' ? changes : {}
+    let adminActor = user != null ? user : { role: 'admin' }
+
+    if (Object.prototype.hasOwnProperty.call(changesData, 'status')) {
+      notifyComplaintStatusChanged(
+        previousComplaint,
+        updatedComplaint,
+        adminActor,
+      ).catch(() => {})
+    }
+
+    if (
+      Object.prototype.hasOwnProperty.call(changesData, 'assignedTo')
+    ) {
+      let previousAssignedTo =
+        previousComplaint?.assignedTo != null
+          ? String(previousComplaint.assignedTo).trim()
+          : ''
+      let updatedAssignedTo =
+        updatedComplaint?.assignedTo != null
+          ? String(updatedComplaint.assignedTo).trim()
+          : ''
+
+      if (
+        updatedAssignedTo !== '' &&
+        updatedAssignedTo !== previousAssignedTo
+      ) {
+        notifyComplaintAssigned(updatedComplaint, adminActor).catch(
+          () => {},
+        )
+      }
+    }
+  }
+
   let handleComplaintSelectionChange = (complaintId) => {
     if (complaintId == null) {
       return
@@ -156,6 +202,7 @@ function AdminComplaints() {
             : { ...complaint, ...changes }
 
         handleComplaintUpdated(updatedComplaint)
+        notifyComplaintChanges(complaint, updatedComplaint, changes)
 
         if (onSuccess) {
           onSuccess(updatedComplaint, complaintId)
@@ -319,6 +366,7 @@ function AdminComplaints() {
               : { ...complaint, ...changes }
 
             handleComplaintUpdated(updatedComplaint)
+            notifyComplaintChanges(complaint, updatedComplaint, changes)
 
             if (historyManagerRef.current) {
               historyManagerRef.current.recordComplaintUpdate(

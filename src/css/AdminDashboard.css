@@ -45,6 +45,10 @@
   text-align: center;
 }
 
+.admin-stat-card .admin-stat-title-line {
+  display: block;
+}
+
 .admin-stat-card .admin-stat-value {
   margin: 0;
   font-size: 32px;

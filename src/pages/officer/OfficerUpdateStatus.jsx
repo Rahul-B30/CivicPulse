@@ -3,6 +3,7 @@ import { AuthContext } from '../../context/AuthContext.jsx'
 import DashboardLayout from '../../components/layouts/DashboardLayout'
 import OfficerComplaintStatus from '../../components/officer/OfficerComplaintStatus'
 import api from '../../services/api.js'
+import { notifyComplaintStatusChanged } from '../../features/notifications/notificationService.js'
 import '../../css/OfficerUpdateStatus.css'
 
 let validComplaintStatuses = [
@@ -123,6 +124,13 @@ function OfficerUpdateStatus() {
               : savedComplaint,
           ),
         )
+
+        let officerActor = user != null ? user : { role: 'officer' }
+        notifyComplaintStatusChanged(
+          storedComplaint,
+          updatedComplaint,
+          officerActor,
+        ).catch(() => {})
 
         return { success: true, complaint: updatedComplaint }
       })

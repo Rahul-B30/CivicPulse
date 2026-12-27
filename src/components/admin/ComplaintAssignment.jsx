@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
+import { AuthContext } from '../../context/AuthContext.jsx'
 import Button from '../common/Button'
 import api from '../../services/api.js'
+import { notifyComplaintAssigned } from '../../features/notifications/notificationService.js'
 import '../../css/ComplaintAssignment.css'
 
 function ComplaintAssignment({
@@ -8,6 +10,7 @@ function ComplaintAssignment({
   officers,
   onAssignmentUpdated,
 }) {
+  let { user } = useContext(AuthContext)
   let [selectedOfficerValue, setSelectedOfficerValue] = useState(
     complaint && complaint.assignedTo != null
       ? String(complaint.assignedTo)
@@ -78,6 +81,25 @@ function ComplaintAssignment({
             ? 'Complaint unassigned successfully.'
             : 'Officer assigned successfully.',
         )
+
+        let previousAssignedTo =
+          complaint?.assignedTo != null
+            ? String(complaint.assignedTo).trim()
+            : ''
+        let updatedAssignedTo =
+          updatedComplaint?.assignedTo != null
+            ? String(updatedComplaint.assignedTo).trim()
+            : ''
+
+        if (
+          updatedAssignedTo !== '' &&
+          updatedAssignedTo !== previousAssignedTo
+        ) {
+          let adminActor = user != null ? user : { role: 'admin' }
+          notifyComplaintAssigned(updatedComplaint, adminActor).catch(
+            () => {},
+          )
+        }
 
         if (onAssignmentUpdated) {
           onAssignmentUpdated(updatedComplaint)

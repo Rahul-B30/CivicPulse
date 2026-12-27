@@ -1,14 +1,61 @@
 import { useEffect, useState } from 'react'
 import DashboardLayout from '../../components/layouts/DashboardLayout'
 import Card from '../../components/common/Card'
+import AnalyticsDateFilter from '../../components/admin/AnalyticsDateFilter'
+import AnalyticsCsvExport from '../../components/admin/AnalyticsCsvExport'
 import ComplaintCategoryBreakdown from '../../components/charts/ComplaintCategoryBreakdown'
+import ComplaintResolutionRate from '../../components/charts/ComplaintResolutionRate'
+import FieldOfficerPerformance from '../../components/charts/FieldOfficerPerformance'
+import MonthlyComplaintReport from '../../components/charts/MonthlyComplaintReport'
 import api from '../../services/api.js'
 import '../../css/AdminAnalytics.css'
+
+function isInvalidDateRange(startDate, endDate) {
+  return startDate !== '' && endDate !== '' && startDate > endDate
+}
+
+function filterComplaintsByDate(complaints, startDate, endDate) {
+  let complaintList = Array.isArray(complaints) ? complaints : []
+
+  if (startDate === '' && endDate === '') {
+    return complaintList
+  }
+
+  if (isInvalidDateRange(startDate, endDate)) {
+    return []
+  }
+
+  let startTime = startDate
+    ? new Date(`${startDate}T00:00:00`).getTime()
+    : null
+  let endTime = endDate
+    ? new Date(`${endDate}T23:59:59.999`).getTime()
+    : null
+
+  return complaintList.filter((complaint) => {
+    if (!complaint || complaint.createdAt == null) {
+      return false
+    }
+
+    let createdTime = Date.parse(String(complaint.createdAt))
+
+    if (Number.isNaN(createdTime)) {
+      return false
+    }
+
+    let afterStart = startTime === null || createdTime >= startTime
+    let beforeEnd = endTime === null || createdTime <= endTime
+
+    return afterStart && beforeEnd
+  })
+}
 
 function AdminAnalytics() {
   let [complaints, setComplaints] = useState([])
   let [users, setUsers] = useState([])
   let [officers, setOfficers] = useState([])
+  let [startDate, setStartDate] = useState('')
+  let [endDate, setEndDate] = useState('')
   let [loading, setLoading] = useState(true)
   let [error, setError] = useState('')
 
@@ -52,16 +99,45 @@ function AdminAnalytics() {
     loadAnalyticsData()
   }, [])
 
+  let handleStartDateChange = (event) => {
+    setStartDate(event.target.value)
+  }
+
+  let handleEndDateChange = (event) => {
+    setEndDate(event.target.value)
+  }
+
+  let handleClearDateFilters = () => {
+    setStartDate('')
+    setEndDate('')
+  }
+
   let hasAnalyticsData =
     complaints.length > 0 || users.length > 0 || officers.length > 0
+  let hasInvalidDateRange = isInvalidDateRange(startDate, endDate)
+  let filteredComplaints = filterComplaintsByDate(
+    complaints,
+    startDate,
+    endDate,
+  )
 
   return (
     <DashboardLayout>
       <section className="admin-analytics-page">
         <header className="admin-analytics-header">
-          <h1>Admin Analytics</h1>
+          <div className="admin-analytics-header-top">
+            <h1>Analytics</h1>
+            {!loading && !error && hasAnalyticsData && (
+              <AnalyticsCsvExport
+                complaints={filteredComplaints}
+                disabled={
+                  hasInvalidDateRange || filteredComplaints.length === 0
+                }
+              />
+            )}
+          </div>
           <p className="admin-analytics-description">
-            Review CivicPulse complaint, user, and field officer data sources.
+            Track complaint trends, analyze monthly reports, and monitor resolution rate and field officer performance.
           </p>
         </header>
 
@@ -83,6 +159,14 @@ function AdminAnalytics() {
 
         {!loading && !error && hasAnalyticsData && (
           <>
+            <AnalyticsDateFilter
+              startDate={startDate}
+              endDate={endDate}
+              onStartDateChange={handleStartDateChange}
+              onEndDateChange={handleEndDateChange}
+              onClear={handleClearDateFilters}
+            />
+
             <section className="admin-analytics-sources">
               <h2>Data Sources</h2>
               <div className="admin-analytics-source-grid">
@@ -109,7 +193,26 @@ function AdminAnalytics() {
               </div>
             </section>
 
-            <ComplaintCategoryBreakdown complaints={complaints} />
+            {!hasInvalidDateRange && (
+              <>
+                <ComplaintCategoryBreakdown
+                  complaints={filteredComplaints}
+                />
+
+                <MonthlyComplaintReport
+                  complaints={filteredComplaints}
+                />
+
+                <ComplaintResolutionRate
+                  complaints={filteredComplaints}
+                />
+
+                <FieldOfficerPerformance
+                  complaints={filteredComplaints}
+                  officers={officers}
+                />
+              </>
+            )}
           </>
         )}
       </section>

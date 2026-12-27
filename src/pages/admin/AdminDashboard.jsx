@@ -97,7 +97,15 @@ function AdminDashboard() {
         {!loading && !error && (
           <>
             <div className="admin-summary-grid">
-              <Card title="Total Complaints" className="admin-stat-card">
+              <Card
+                title={
+                  <>
+                    <span className="admin-stat-title-line">Total</span>
+                    <span className="admin-stat-title-line">Complaints</span>
+                  </>
+                }
+                className="admin-stat-card"
+              >
                 <p className="admin-stat-value">{totalComplaints}</p>
               </Card>
 
@@ -120,7 +128,15 @@ function AdminDashboard() {
                 <p className="admin-stat-value">{rejectedComplaints}</p>
               </Card>
 
-              <Card title="Total Users" className="admin-stat-card">
+              <Card
+                title={
+                  <>
+                    <span className="admin-stat-title-line">Total</span>
+                    <span className="admin-stat-title-line">Users</span>
+                  </>
+                }
+                className="admin-stat-card"
+              >
                 <p className="admin-stat-value">{totalUsers}</p>
               </Card>
 

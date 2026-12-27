@@ -1,0 +1,29 @@
+.complaint-resolution-rate {
+  margin-top: 24px;
+}
+
+.complaint-resolution-rate .complaint-resolution-rate-summary {
+  text-align: center;
+}
+
+.complaint-resolution-rate-summary .complaint-resolution-rate-value {
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 700;
+  color: blue;
+}
+
+.complaint-resolution-rate-summary .complaint-resolution-rate-supporting {
+  margin: 0;
+  color: gray;
+}
+
+.complaint-resolution-rate .complaint-resolution-rate-chart {
+  width: 100%;
+  min-height: 260px;
+}
+
+.complaint-resolution-rate .complaint-resolution-rate-empty {
+  margin: 0;
+  color: gray;
+}

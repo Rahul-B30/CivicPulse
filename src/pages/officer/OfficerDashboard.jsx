@@ -39,7 +39,6 @@ function OfficerDashboard() {
       })
   }, [])
 
-  let officerName = user?.name || 'Field Officer'
   let officerId = user?.id != null ? String(user.id) : ''
   let assignedComplaints =
     officerId === ''
@@ -68,7 +67,7 @@ function OfficerDashboard() {
     <DashboardLayout>
       <section className="officer-dashboard">
         <header className="officer-dashboard-header">
-          <h1>Welcome, {officerName}</h1>
+          <h1>Field Officer Dashboard</h1>
           <p className="officer-dashboard-description">
             Review your assigned complaint overview.
           </p>

@@ -1,11 +1,14 @@
+import { useContext } from 'react'
 import { Link } from 'react-router-dom'
+import { NotificationContext } from '../../context/NotificationContext.jsx'
+import NotificationBadge from '../../features/notifications/NotificationBadge.jsx'
 import '../../css/Navbar.css'
 
 function Navbar() {
+  let { unreadCount } = useContext(NotificationContext)
   let navLinks = [
-    { label: 'Dashboard', path: '/dashboard' },
-    { label: 'Complaints', path: '/complaints' },
     { label: 'Notifications', path: '/notifications' },
+    { label: 'Settings', path: '/settings' },
     { label: 'Profile', path: '/profile' },
   ]
 
@@ -20,6 +23,9 @@ function Navbar() {
           <li key={link.path} className="navbar-item">
             <Link to={link.path} className="navbar-link">
               {link.label}
+              {link.path === '/notifications' && (
+                <NotificationBadge unreadCount={unreadCount} />
+              )}
             </Link>
           </li>
         ))}

@@ -1,0 +1,52 @@
+.notification-item {
+  border-left: 4px solid lightgray;
+}
+
+.notification-item.notification-item--unread {
+  border-left-color: blue;
+  background-color: whitesmoke;
+}
+
+.notification-item .notification-item-message {
+  margin: 0 0 12px;
+  color: black;
+}
+
+.notification-item .notification-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 14px;
+  color: gray;
+}
+
+.notification-item-meta .notification-item-type {
+  font-weight: 600;
+  color: blue;
+}
+
+.notification-item-meta .notification-item-date {
+  color: gray;
+}
+
+.notification-item-meta .notification-item-status {
+  padding: 2px 8px;
+  border: 1px solid lightgray;
+  border-radius: 999px;
+  color: gray;
+  background-color: white;
+}
+
+.notification-item-meta .notification-item-status--unread {
+  border-color: blue;
+  color: blue;
+  background-color: white;
+}
+
+.notification-item .notification-item-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}

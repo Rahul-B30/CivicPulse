@@ -4,6 +4,7 @@ import api from '../../services/api.js'
 import Input from '../../components/common/Input'
 import Button from '../../components/common/Button'
 import LocationPicker from '../../components/forms/LocationPicker'
+import { notifyComplaintSubmitted } from '../../features/notifications/notificationService.js'
 import '../../css/ComplaintForm.css'
 
 function ComplaintForm() {
@@ -62,7 +63,16 @@ function ComplaintForm() {
 
     api
       .post('/complaints', complaintData)
-      .then(() => {
+      .then((response) => {
+        let createdComplaint =
+          response &&
+          response.data &&
+          typeof response.data === 'object' &&
+          !Array.isArray(response.data)
+            ? response.data
+            : {}
+        let submittedComplaint = { ...complaintData, ...createdComplaint }
+
         setSuccessMessage('Complaint submitted successfully.')
         setTitle('')
         setCategory('')
@@ -71,6 +81,10 @@ function ComplaintForm() {
         setLocation('')
         setLatitude(null)
         setLongitude(null)
+
+        if (submittedComplaint.id != null) {
+          notifyComplaintSubmitted(submittedComplaint).catch(() => {})
+        }
       })
       .catch(() => {
         setErrorMessage('Failed to submit complaint. Please try again.')

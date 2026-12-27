@@ -1,0 +1,13 @@
+.monthly-complaint-report {
+  margin-top: 24px;
+}
+
+.monthly-complaint-report .monthly-complaint-report-chart {
+  width: 100%;
+  min-height: 320px;
+}
+
+.monthly-complaint-report .monthly-complaint-report-empty {
+  margin: 0;
+  color: gray;
+}

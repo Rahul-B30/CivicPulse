@@ -129,37 +129,6 @@
   color: gray;
 }
 
-.complaint-item .complaint-priority,
-.complaint-item .complaint-status {
-  display: inline-block;
-  margin-left: 8px;
-  padding: 4px 10px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: capitalize;
-}
-
-.complaint-item .complaint-priority.high {
-  background-color: red;
-  color: white;
-}
-
-.complaint-item .complaint-priority.medium {
-  background-color: orange;
-  color: white;
-}
-
-.complaint-item .complaint-priority.low {
-  background-color: green;
-  color: white;
-}
-
-.complaint-item .complaint-status.reported {
-  background-color: lightyellow;
-  color: darkorange;
-}
-
 @media (max-width: 768px) {
   .citizen-dashboard .summary-grid {
     grid-template-columns: 1fr;

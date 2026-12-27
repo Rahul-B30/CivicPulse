@@ -1,0 +1,44 @@
+.notifications-page {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.notifications-page .notifications-header {
+  margin-bottom: 24px;
+}
+
+.notifications-header h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  color: black;
+}
+
+.notifications-header .notifications-subtitle {
+  margin: 0;
+  color: gray;
+}
+
+.notifications-page .notifications-status {
+  margin: 0 0 16px;
+  color: blue;
+}
+
+.notifications-page .notifications-error {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid red;
+  border-radius: 6px;
+  color: red;
+  background-color: white;
+}
+
+.notifications-page .notifications-empty {
+  text-align: center;
+}
+
+.notifications-empty .notifications-empty-message {
+  margin: 0;
+  color: gray;
+}

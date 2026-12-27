@@ -134,19 +134,9 @@ function Dashboard() {
                 <h3>{complaint.title}</h3>
                   <p>Category: {complaint.category}</p>
                   
-                  <p>
-                    Priority:
-                    <span className={`complaint-priority ${complaint.priority}`}>
-                      {complaint.priority}
-                    </span>
-                  </p>
+                  <p>Priority: {complaint.priority}</p>
 
-                  <p>
-                    Status:
-                    <span className={`complaint-status ${complaint.status}`}>
-                      {complaint.status}
-                    </span>
-                  </p>
+                  <p>Status: {complaint.status}</p>
               </div>
             ))}
           </div>

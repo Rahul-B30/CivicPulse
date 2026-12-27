@@ -1,0 +1,58 @@
+.notification-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 360px;
+  padding: 12px 16px;
+  border: 1px solid lightgray;
+  border-left: 4px solid blue;
+  border-radius: 8px;
+  color: black;
+  background-color: white;
+  box-shadow: 0 2px 8px lightgray;
+}
+
+.notification-toast.notification-toast--success {
+  border-left-color: green;
+}
+
+.notification-toast.notification-toast--error {
+  border-left-color: red;
+}
+
+.notification-toast.notification-toast--info {
+  border-left-color: blue;
+}
+
+.notification-toast .notification-toast-message {
+  margin: 0;
+  color: black;
+}
+
+.notification-toast .notification-toast-close {
+  padding: 0;
+  border: none;
+  color: gray;
+  background-color: transparent;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.notification-toast .notification-toast-close:hover {
+  color: black;
+}
+
+@media (max-width: 600px) {
+  .notification-toast {
+    top: 12px;
+    right: 12px;
+    left: 12px;
+    max-width: none;
+  }
+}

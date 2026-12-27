@@ -1,0 +1,15 @@
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.notification-list .notification-list-empty {
+  margin: 0;
+  padding: 20px;
+  border: 1px solid lightgray;
+  border-radius: 8px;
+  text-align: center;
+  color: gray;
+  background-color: white;
+}

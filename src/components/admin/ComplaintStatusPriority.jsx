@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
+import { AuthContext } from '../../context/AuthContext.jsx'
 import Button from '../common/Button'
 import api from '../../services/api.js'
+import { notifyComplaintStatusChanged } from '../../features/notifications/notificationService.js'
 import '../../css/ComplaintStatusPriority.css'
 
 function normalizeValue(value) {
@@ -11,6 +13,7 @@ function normalizeValue(value) {
 }
 
 function ComplaintStatusPriority({ complaint, onComplaintUpdated }) {
+  let { user } = useContext(AuthContext)
   let complaintStatus = normalizeValue(complaint?.status)
   let complaintPriority = normalizeValue(complaint?.priority)
 
@@ -90,6 +93,18 @@ function ComplaintStatusPriority({ complaint, onComplaintUpdated }) {
         setSuccessMessage(
           'Complaint status and priority updated successfully.',
         )
+
+        if (
+          normalizeValue(complaint?.status) !==
+          normalizeValue(updatedComplaint?.status)
+        ) {
+          let adminActor = user != null ? user : { role: 'admin' }
+          notifyComplaintStatusChanged(
+            complaint,
+            updatedComplaint,
+            adminActor,
+          ).catch(() => {})
+        }
 
         if (onComplaintUpdated) {
           onComplaintUpdated(updatedComplaint)
