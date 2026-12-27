@@ -11,15 +11,11 @@ import ComplaintDetails from './pages/citizen/ComplaintDetails.jsx'
 import ComplaintMap from './pages/citizen/ComplaintMap.jsx'
 import AdminDashboard from './pages/admin/AdminDashboard.jsx'
 import AdminComplaints from './pages/admin/AdminComplaints.jsx'
+import AdminAnalytics from './pages/admin/AdminAnalytics.jsx'
+import OfficerDashboard from './pages/officer/OfficerDashboard.jsx'
+import OfficerComplaints from './pages/officer/OfficerComplaints.jsx'
+import OfficerUpdateStatus from './pages/officer/OfficerUpdateStatus.jsx'
 import './App.css'
-
-function OfficerDashboard() {
-  return (
-    <DashboardLayout>
-      <h1>Officer Dashboard</h1>
-    </DashboardLayout>
-  )
-}
 
 function CitizenComplaintMap() {
   return (
@@ -50,10 +46,19 @@ function App() {
             <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
               <Route path="/admin" element={<AdminDashboard />} />
               <Route path="/admin/complaints" element={<AdminComplaints />} />
+              <Route path="/admin/analytics" element={<AdminAnalytics />} />
             </Route>
 
             <Route element={<ProtectedRoute allowedRoles={['officer']} />}>
               <Route path="/officer" element={<OfficerDashboard />} />
+              <Route
+                path="/officer/complaints"
+                element={<OfficerComplaints />}
+              />
+              <Route
+                path="/officer/update-status"
+                element={<OfficerUpdateStatus />}
+              />
             </Route>
           </Routes>
         </div>

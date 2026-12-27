@@ -1,0 +1,90 @@
+.complaint-history {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid lightgray;
+}
+
+.complaint-history .complaint-history-toggle {
+  width: 100%;
+  padding: 4px 8px;
+  border: 1px solid gray;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: black;
+  background-color: white;
+  cursor: pointer;
+}
+
+.complaint-history .complaint-history-toggle:hover {
+  background-color: whitesmoke;
+}
+
+.complaint-history .complaint-history-toggle:focus {
+  outline: 2px solid blue;
+  outline-offset: 1px;
+  border-color: blue;
+}
+
+.complaint-history .complaint-history-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid lightgray;
+  border-radius: 4px;
+  background-color: whitesmoke;
+}
+
+.complaint-history-panel .complaint-history-empty {
+  margin: 0;
+  font-size: 11px;
+  color: gray;
+}
+
+.complaint-history-panel .complaint-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.complaint-history-list .complaint-history-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid lightgray;
+  border-left: 3px solid gray;
+  border-radius: 4px;
+  background-color: white;
+}
+
+.complaint-history-entry .complaint-history-entry-action {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: black;
+}
+
+.complaint-history-entry .complaint-history-entry-description {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.3;
+  color: black;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.complaint-history-entry .complaint-history-entry-meta {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.3;
+  color: gray;
+}

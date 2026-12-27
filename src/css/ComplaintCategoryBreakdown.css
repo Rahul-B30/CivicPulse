@@ -1,0 +1,13 @@
+.complaint-category-breakdown {
+  margin-top: 24px;
+}
+
+.complaint-category-breakdown .complaint-category-breakdown-chart {
+  width: 100%;
+  min-height: 320px;
+}
+
+.complaint-category-breakdown .complaint-category-breakdown-empty {
+  margin: 0;
+  color: gray;
+}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Button from '../common/Button'
+import ComplaintHistory from './ComplaintHistory'
 import '../../css/ComplaintKanbanBoard.css'
 
 let statusColumns = [
@@ -145,12 +146,15 @@ function ComplaintPriorityControl({
 function ComplaintKanbanBoard({
   complaints,
   officers,
+  selectedComplaintIds,
+  onComplaintSelectionChange,
   onStatusChange,
   onAssignmentChange,
   onPriorityChange,
   onResolutionNotesChange,
   onResolutionNotesSaved,
   updatingComplaintIds,
+  historyLogs,
 }) {
   let [draggedComplaint, setDraggedComplaint] = useState(null)
   let [dragOverStatus, setDragOverStatus] = useState('')
@@ -179,6 +183,15 @@ function ComplaintKanbanBoard({
 
   let complaintList = Array.isArray(complaints) ? complaints : []
   let officerList = Array.isArray(officers) ? officers : []
+  let selectedIdList = Array.isArray(selectedComplaintIds)
+    ? selectedComplaintIds
+    : []
+
+  let selectedComplaintCount = complaintList.filter((complaint) =>
+    selectedIdList.some(
+      (id) => String(id) === String(complaint?.id),
+    ),
+  ).length
 
   let groupedComplaints = {}
 
@@ -217,6 +230,20 @@ function ComplaintKanbanBoard({
     )
 
     return assignedOfficer || null
+  }
+
+  let handleComplaintSelectionChange = (complaint) => {
+    if (
+      !complaint ||
+      complaint.id == null ||
+      isComplaintUpdating(complaint.id)
+    ) {
+      return
+    }
+
+    if (onComplaintSelectionChange) {
+      onComplaintSelectionChange(complaint.id)
+    }
   }
 
   let handleCardDragStart = (event, complaint) => {
@@ -354,6 +381,12 @@ function ComplaintKanbanBoard({
 
   return (
     <section className="complaint-kanban-board" aria-label="Complaint Kanban Board">
+      <header className="complaint-kanban-board-header">
+        <p className="complaint-kanban-board-selected-count">
+          Selected complaints: {selectedComplaintCount}
+        </p>
+      </header>
+
       {statusColumns.map((column) => {
         let columnComplaints = groupedComplaints[column.value]
         let columnClassName = `complaint-kanban-column complaint-kanban-column-${column.slug}`
@@ -383,6 +416,11 @@ function ComplaintKanbanBoard({
 
               {columnComplaints.map((complaint, index) => {
                 let updating = isComplaintUpdating(complaint?.id)
+                let isSelected =
+                  complaint?.id != null &&
+                  selectedIdList.some(
+                    (id) => String(id) === String(complaint.id),
+                  )
                 let hasAssignedOfficer =
                   complaint?.assignedTo != null && complaint?.assignedTo !== ''
                 let assignedOfficer = getAssignedOfficer(complaint)
@@ -424,6 +462,10 @@ function ComplaintKanbanBoard({
                     : currentAssignedValue
                 let cardClassName = 'complaint-kanban-card'
 
+                if (isSelected) {
+                  cardClassName = `${cardClassName} is-selected`
+                }
+
                 if (
                   draggedComplaint &&
                   String(draggedComplaint.id) === String(complaint?.id)
@@ -447,6 +489,18 @@ function ComplaintKanbanBoard({
                     }
                     onDragEnd={handleCardDragEnd}
                   >
+                    <label className="complaint-kanban-card-selection">
+                      <input
+                        type="checkbox"
+                        className="complaint-kanban-card-selection-checkbox"
+                        checked={isSelected}
+                        onChange={() =>
+                          handleComplaintSelectionChange(complaint)
+                        }
+                        disabled={updating || complaint?.id == null}
+                      />
+                      <span>Select</span>
+                    </label>
                     <p className="complaint-kanban-card-id">
                       Complaint #{complaint?.id ?? 'Not provided'}
                     </p>
@@ -574,6 +628,11 @@ function ComplaintKanbanBoard({
                         </Button>
                       </form>
                     </div>
+
+                    <ComplaintHistory
+                      complaintId={complaint?.id}
+                      historyLogs={historyLogs}
+                    />
                   </article>
                 )
               })}

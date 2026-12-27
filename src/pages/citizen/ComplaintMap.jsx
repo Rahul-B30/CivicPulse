@@ -86,6 +86,11 @@ function MapViewUpdater({ complaints, currentPosition, showNearby }) {
       ? getComplaintPosition(currentPosition)
       : null
 
+    if (currentMapPosition) {
+      map.setView(currentMapPosition, 15)
+      return
+    }
+
     let validPositions = (Array.isArray(complaints) ? complaints : [])
       .map((complaint) => getComplaintPosition(complaint))
       .filter((position) => position !== null)

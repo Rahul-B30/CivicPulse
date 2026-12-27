@@ -1,0 +1,131 @@
+.bulk-complaint-updates {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid lightgray;
+  border-radius: 8px;
+  background-color: whitesmoke;
+  box-sizing: border-box;
+}
+
+.bulk-complaint-updates .bulk-complaint-updates-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bulk-complaint-updates-header .bulk-complaint-updates-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: black;
+}
+
+.bulk-complaint-updates-header .bulk-complaint-updates-count {
+  margin: 0;
+  padding: 2px 8px;
+  border: 1px solid lightgray;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: black;
+  background-color: white;
+}
+
+.bulk-complaint-updates .bulk-complaint-updates-message {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid lightgray;
+  border-radius: 6px;
+  font-size: 13px;
+  color: black;
+  background-color: white;
+}
+
+.bulk-complaint-updates-message.bulk-complaint-updates-message-success {
+  border-color: darkgreen;
+  color: darkgreen;
+}
+
+.bulk-complaint-updates-message.bulk-complaint-updates-message-partial {
+  border-color: darkorange;
+  color: darkorange;
+}
+
+.bulk-complaint-updates-message.bulk-complaint-updates-message-error {
+  border-color: red;
+  color: red;
+}
+
+.bulk-complaint-updates-message.bulk-complaint-updates-message-info {
+  border-color: blue;
+  color: blue;
+}
+
+.bulk-complaint-updates .bulk-complaint-updates-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.bulk-complaint-updates-controls .bulk-complaint-updates-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid lightgray;
+  border-radius: 6px;
+  background-color: white;
+}
+
+.bulk-complaint-updates-control .bulk-complaint-updates-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: black;
+}
+
+.bulk-complaint-updates-control .bulk-complaint-updates-select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid gray;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 13px;
+  color: black;
+  background-color: white;
+  box-sizing: border-box;
+}
+
+.bulk-complaint-updates-control .bulk-complaint-updates-select:focus {
+  outline: 2px solid blue;
+  outline-offset: 1px;
+  border-color: blue;
+}
+
+.bulk-complaint-updates-control .bulk-complaint-updates-select:disabled {
+  background-color: lightgray;
+  cursor: not-allowed;
+}
+
+.bulk-complaint-updates-control .btn {
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.bulk-complaint-updates-control .btn:disabled {
+  background-color: lightgray;
+  color: gray;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .bulk-complaint-updates .bulk-complaint-updates-controls {
+    grid-template-columns: 1fr;
+  }
+}

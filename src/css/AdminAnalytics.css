@@ -1,0 +1,77 @@
+.admin-analytics-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.admin-analytics-page .admin-analytics-header {
+  margin-bottom: 24px;
+}
+
+.admin-analytics-header h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  color: black;
+}
+
+.admin-analytics-header .admin-analytics-description {
+  margin: 0;
+  color: gray;
+}
+
+.admin-analytics-page .admin-analytics-status {
+  margin: 0;
+  color: gray;
+}
+
+.admin-analytics-page .admin-analytics-error {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid red;
+  border-radius: 6px;
+  color: red;
+  background-color: mistyrose;
+}
+
+.admin-analytics-page .admin-analytics-empty {
+  text-align: center;
+}
+
+.admin-analytics-empty .admin-analytics-empty-message {
+  margin: 0;
+  color: gray;
+}
+
+.admin-analytics-sources h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: black;
+}
+
+.admin-analytics-sources .admin-analytics-source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.admin-analytics-source-grid .admin-analytics-source-card {
+  text-align: center;
+}
+
+.admin-analytics-source-card .admin-analytics-source-count {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: blue;
+}
+
+@media (max-width: 768px) {
+  .admin-analytics-header h1 {
+    font-size: 26px;
+  }
+
+  .admin-analytics-sources .admin-analytics-source-grid {
+    grid-template-columns: 1fr;
+  }
+}

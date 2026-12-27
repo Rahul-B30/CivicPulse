@@ -1,0 +1,68 @@
+.officer-dashboard {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.officer-dashboard .officer-dashboard-header {
+  margin-bottom: 24px;
+}
+
+.officer-dashboard .officer-dashboard-header h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  color: black;
+}
+
+.officer-dashboard .officer-dashboard-description {
+  margin: 0;
+  color: gray;
+}
+
+.officer-dashboard .officer-dashboard-status {
+  margin: 0;
+  color: gray;
+}
+
+.officer-dashboard .officer-dashboard-error {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid red;
+  border-radius: 6px;
+  color: red;
+  background-color: mistyrose;
+}
+
+.officer-dashboard .officer-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.officer-summary-grid .officer-stat-card {
+  text-align: center;
+}
+
+.officer-stat-card .officer-stat-value {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: blue;
+}
+
+.officer-dashboard .officer-empty-state {
+  margin: 0;
+  color: gray;
+}
+
+@media (max-width: 768px) {
+  .officer-dashboard .officer-dashboard-header h1 {
+    font-size: 26px;
+  }
+
+  .officer-dashboard .officer-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

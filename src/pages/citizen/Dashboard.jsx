@@ -26,7 +26,10 @@ function Dashboard() {
 
     api.get('/activityLogs').then((response) => {
         let activityData = Array.isArray(response.data) ? response.data : []
-        setActivityLogs(activityData)
+        let visibleActivityData = activityData.filter(
+          (activity) => activity?.audience !== 'admin',
+        )
+        setActivityLogs(visibleActivityData)
         setActivityError('')
         setActivityLoading(false)
       }).catch(() => {

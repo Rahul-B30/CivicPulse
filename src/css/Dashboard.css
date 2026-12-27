@@ -141,8 +141,18 @@
 }
 
 .complaint-item .complaint-priority.high {
-  background-color: mistyrose;
-  color: red;
+  background-color: red;
+  color: white;
+}
+
+.complaint-item .complaint-priority.medium {
+  background-color: orange;
+  color: white;
+}
+
+.complaint-item .complaint-priority.low {
+  background-color: green;
+  color: white;
 }
 
 .complaint-item .complaint-status.reported {

@@ -9,6 +9,25 @@
   box-sizing: border-box;
 }
 
+.complaint-kanban-board .complaint-kanban-board-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+}
+
+.complaint-kanban-board-header .complaint-kanban-board-selected-count {
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid lightgray;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: black;
+  background-color: white;
+}
+
 .complaint-kanban-board .complaint-kanban-column {
   display: flex;
   flex-direction: column;
@@ -100,6 +119,11 @@
   cursor: grab;
 }
 
+.complaint-kanban-column-list .complaint-kanban-card.is-selected {
+  border-color: blue;
+  background-color: aliceblue;
+}
+
 .complaint-kanban-column-list .complaint-kanban-card.is-dragging {
   opacity: 0.5;
   cursor: grabbing;
@@ -107,6 +131,27 @@
 
 .complaint-kanban-column-list .complaint-kanban-card.is-updating {
   opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.complaint-kanban-card .complaint-kanban-card-selection {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: black;
+  cursor: pointer;
+}
+
+.complaint-kanban-card-selection .complaint-kanban-card-selection-checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.complaint-kanban-card-selection .complaint-kanban-card-selection-checkbox:disabled {
   cursor: not-allowed;
 }
 
@@ -150,6 +195,12 @@
   margin-top: 4px;
   padding-top: 6px;
   border-top: 1px solid lightgray;
+}
+
+.complaint-kanban-card .complaint-history {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .complaint-kanban-card-resolution-notes .complaint-kanban-card-resolution-notes-display {

@@ -6,6 +6,8 @@ import Input from '../../components/common/Input'
 import ComplaintAssignment from '../../components/admin/ComplaintAssignment'
 import ComplaintStatusPriority from '../../components/admin/ComplaintStatusPriority'
 import ComplaintKanbanBoard from '../../components/admin/ComplaintKanbanBoard'
+import BulkComplaintUpdates from '../../components/admin/BulkComplaintUpdates'
+import ComplaintHistoryManager from '../../components/admin/ComplaintHistoryManager'
 import api from '../../services/api.js'
 import '../../css/AdminComplaints.css'
 
@@ -28,7 +30,25 @@ function AdminComplaints() {
   let [viewMode, setViewMode] = useState('table')
   let [updatingComplaintIds, setUpdatingComplaintIds] = useState([])
   let [boardError, setBoardError] = useState('')
+  let [selectedComplaintIds, setSelectedComplaintIds] = useState([])
+  let [bulkMessage, setBulkMessage] = useState('')
+  let [bulkMessageType, setBulkMessageType] = useState('')
+  let [historyState, setHistoryState] = useState({
+    historyLogs: [],
+    loading: true,
+    error: '',
+  })
+  let historyManagerRef = useRef(null)
   let resolutionNotesSavedCallbackRef = useRef(null)
+  let bulkUpdateInProgressRef = useRef(false)
+
+  let handleHistoryManagerReady = (managerOperations) => {
+    historyManagerRef.current = managerOperations
+  }
+
+  let handleHistoryChange = (historySnapshot) => {
+    setHistoryState(historySnapshot)
+  }
 
   useEffect(() => {
     Promise.all([api.get('/complaints'), api.get('/officers')])
@@ -73,6 +93,35 @@ function AdminComplaints() {
     )
   }
 
+  let handleComplaintSelectionChange = (complaintId) => {
+    if (complaintId == null) {
+      return
+    }
+
+    let selectionId = String(complaintId)
+
+    setSelectedComplaintIds((currentIds) => {
+      let alreadySelected = currentIds.some(
+        (id) => String(id) === selectionId,
+      )
+
+      if (alreadySelected) {
+        return currentIds.filter(
+          (id) => String(id) !== selectionId,
+        )
+      }
+
+      return [...currentIds, selectionId]
+    })
+  }
+
+  let handleTableViewClick = () => {
+    setViewMode('table')
+    setSelectedComplaintIds([])
+    setBulkMessage('')
+    setBulkMessageType('')
+  }
+
   let updateKanbanComplaint = (
     complaint,
     changes,
@@ -110,6 +159,17 @@ function AdminComplaints() {
 
         if (onSuccess) {
           onSuccess(updatedComplaint, complaintId)
+        }
+
+        if (historyManagerRef.current) {
+          historyManagerRef.current.recordComplaintUpdate(
+            complaint,
+            changes,
+            {
+              source: 'kanban-individual',
+              officers: officers,
+            },
+          )
         }
       })
       .catch(() => {
@@ -163,14 +223,284 @@ function AdminComplaints() {
     )
   }
 
+  let updateBulkComplaints = (selectedList, changes, operationLabel) => {
+    if (bulkUpdateInProgressRef.current) {
+      return Promise.resolve({ status: 'in-progress' })
+    }
+
+    let selectedItems = Array.isArray(selectedList) ? selectedList : []
+    let uniqueComplaints = []
+    let seenComplaintIds = []
+
+    selectedItems.forEach((complaint) => {
+      if (!complaint || complaint.id == null) {
+        return
+      }
+
+      let complaintId = String(complaint.id)
+
+      if (seenComplaintIds.includes(complaintId)) {
+        return
+      }
+
+      seenComplaintIds.push(complaintId)
+      uniqueComplaints.push(complaint)
+    })
+
+    if (uniqueComplaints.length === 0) {
+      setBulkMessage(
+        'Select at least one complaint before applying the bulk update.',
+      )
+      setBulkMessageType('error')
+      return Promise.resolve({ status: 'empty-selection' })
+    }
+
+    let hasConflictingUpdate = uniqueComplaints.some((complaint) =>
+      updatingComplaintIds.some(
+        (id) => String(id) === String(complaint.id),
+      ),
+    )
+
+    if (hasConflictingUpdate) {
+      setBulkMessage(
+        'Some selected complaints are already being updated. Please wait and try again.',
+      )
+      setBulkMessageType('error')
+      return Promise.resolve({ status: 'conflict' })
+    }
+
+    let affectedIds = uniqueComplaints.map((complaint) => complaint.id)
+
+    bulkUpdateInProgressRef.current = true
+    setUpdatingComplaintIds((currentIds) => {
+      let nextIds = [...currentIds]
+
+      affectedIds.forEach((id) => {
+        if (
+          !nextIds.some((existingId) => String(existingId) === String(id))
+        ) {
+          nextIds.push(id)
+        }
+      })
+
+      return nextIds
+    })
+    setBoardError('')
+    setBulkMessage(
+      `Updating ${operationLabel} for ${uniqueComplaints.length} selected ${
+        uniqueComplaints.length === 1 ? 'complaint' : 'complaints'
+      }...`,
+    )
+    setBulkMessageType('info')
+
+    let updateRequests = uniqueComplaints.map((complaint) =>
+      api.patch(`/complaints/${complaint.id}`, changes),
+    )
+
+    let bulkUpdatePromise = Promise.allSettled(updateRequests)
+      .then((results) => {
+        let successfulIds = []
+        let failedIds = []
+
+        results.forEach((result, index) => {
+          let complaint = uniqueComplaints[index]
+          let complaintId = String(complaint.id)
+
+          if (result.status === 'fulfilled') {
+            let responseData = result.value ? result.value.data : null
+            let isValidResponse =
+              responseData &&
+              typeof responseData === 'object' &&
+              !Array.isArray(responseData) &&
+              responseData.id != null &&
+              String(responseData.id) === complaintId
+            let updatedComplaint = isValidResponse
+              ? responseData
+              : { ...complaint, ...changes }
+
+            handleComplaintUpdated(updatedComplaint)
+
+            if (historyManagerRef.current) {
+              historyManagerRef.current.recordComplaintUpdate(
+                complaint,
+                changes,
+                {
+                  source: 'kanban-bulk',
+                  officers: officers,
+                },
+              )
+            }
+
+            successfulIds.push(complaintId)
+            return
+          }
+
+          failedIds.push(complaintId)
+        })
+
+        if (successfulIds.length > 0) {
+          setSelectedComplaintIds((currentIds) =>
+            currentIds.filter(
+              (id) => !successfulIds.includes(String(id)),
+            ),
+          )
+        }
+
+        let complaintWordForSuccess =
+          successfulIds.length === 1 ? 'complaint' : 'complaints'
+        let complaintWordForFailure =
+          failedIds.length === 1 ? 'complaint' : 'complaints'
+
+        if (failedIds.length === 0) {
+          setBulkMessage(
+            `Updated ${operationLabel} for ${successfulIds.length} selected ${complaintWordForSuccess}.`,
+          )
+          setBulkMessageType('success')
+        } else if (successfulIds.length > 0) {
+          setBulkMessage(
+            `Updated ${operationLabel} for ${successfulIds.length} ${complaintWordForSuccess}, but ${failedIds.length} ${complaintWordForFailure} could not be updated. Failed selections were kept for retry.`,
+          )
+          setBulkMessageType('partial')
+        } else {
+          setBulkMessage(
+            `Unable to update ${operationLabel} for the selected ${complaintWordForFailure}. Please try again.`,
+          )
+          setBulkMessageType('error')
+        }
+
+        let resultStatus = 'error'
+
+        if (failedIds.length === 0) {
+          resultStatus = 'success'
+        } else if (successfulIds.length > 0) {
+          resultStatus = 'partial'
+        }
+
+        return {
+          status: resultStatus,
+          successfulIds,
+          failedIds,
+        }
+      })
+      .finally(() => {
+        bulkUpdateInProgressRef.current = false
+        setUpdatingComplaintIds((currentIds) =>
+          currentIds.filter(
+            (id) =>
+              !affectedIds.some(
+                (affectedId) => String(affectedId) === String(id),
+              ),
+          ),
+        )
+      })
+
+    return bulkUpdatePromise
+  }
+
+  let handleBulkStatusChange = (selectedList, newStatus) => {
+    let allowedStatuses = [
+      'reported',
+      'in progress',
+      'resolved',
+      'rejected',
+    ]
+
+    if (!newStatus || !allowedStatuses.includes(newStatus)) {
+      setBulkMessage(
+        'Select a status before applying the bulk update.',
+      )
+      setBulkMessageType('error')
+      return Promise.resolve({ status: 'missing-value' })
+    }
+
+    return updateBulkComplaints(
+      selectedList,
+      { status: newStatus },
+      'status',
+    )
+  }
+
+  let handleBulkPriorityChange = (selectedList, newPriority) => {
+    let allowedPriorities = ['high', 'medium', 'low']
+
+    if (!newPriority || !allowedPriorities.includes(newPriority)) {
+      setBulkMessage(
+        'Select a priority before applying the bulk update.',
+      )
+      setBulkMessageType('error')
+      return Promise.resolve({ status: 'missing-value' })
+    }
+
+    return updateBulkComplaints(
+      selectedList,
+      { priority: newPriority },
+      'priority',
+    )
+  }
+
+  let handleBulkAssignmentChange = (
+    selectedList,
+    selectedOfficerId,
+  ) => {
+    if (selectedOfficerId === undefined) {
+      setBulkMessage(
+        'Select an officer option before applying the bulk update.',
+      )
+      setBulkMessageType('error')
+      return Promise.resolve({ status: 'missing-value' })
+    }
+
+    if (selectedOfficerId !== null) {
+      let selectedOfficerExists = officers.some(
+        (officer) =>
+          String(officer.id) === String(selectedOfficerId),
+      )
+
+      if (!selectedOfficerExists) {
+        setBulkMessage(
+          'Select a valid officer before applying the bulk update.',
+        )
+        setBulkMessageType('error')
+        return Promise.resolve({ status: 'missing-value' })
+      }
+    }
+
+    return updateBulkComplaints(
+      selectedList,
+      { assignedTo: selectedOfficerId },
+      'officer assignment',
+    )
+  }
+
   let categoryOptions = ['Roads', 'Electricity', 'Garbage', 'Water', 'Drainage', 'Others']
   let priorityOptions = ['High', 'Medium', 'Low']
+
+  let handleSearchChange = (event) => {
+    setSearchTerm(event.target.value)
+    setSelectedComplaintIds([])
+  }
+
+  let handleStatusFilterChange = (event) => {
+    setStatusFilter(event.target.value)
+    setSelectedComplaintIds([])
+  }
+
+  let handleCategoryFilterChange = (event) => {
+    setCategoryFilter(event.target.value)
+    setSelectedComplaintIds([])
+  }
+
+  let handlePriorityFilterChange = (event) => {
+    setPriorityFilter(event.target.value)
+    setSelectedComplaintIds([])
+  }
 
   let handleClearFilters = () => {
     setSearchTerm('')
     setStatusFilter('All Statuses')
     setCategoryFilter('All Categories')
     setPriorityFilter('All Priorities')
+    setSelectedComplaintIds([])
   }
 
   let normalizedSearch = searchTerm.trim().toLowerCase()
@@ -198,6 +528,12 @@ function AdminComplaints() {
     return matchesSearch && matchesStatus && matchesCategory && matchesPriority
   })
 
+  let selectedComplaints = filteredComplaints.filter((complaint) =>
+    selectedComplaintIds.some(
+      (id) => String(id) === String(complaint.id),
+    ),
+  )
+
   return (
     <DashboardLayout>
       <section className="admin-complaints-page">
@@ -207,6 +543,11 @@ function AdminComplaints() {
             Review and search all complaints submitted across CivicPulse.
           </p>
         </header>
+
+        <ComplaintHistoryManager
+          onManagerReady={handleHistoryManagerReady}
+          onHistoryChange={handleHistoryChange}
+        />
 
         {loading && (
           <p className="admin-complaints-status">Loading complaints...</p>
@@ -233,7 +574,7 @@ function AdminComplaints() {
                   type="search"
                   name="adminComplaintSearch"
                   value={searchTerm}
-                  onChange={(event) => setSearchTerm(event.target.value)}
+                  onChange={handleSearchChange}
                   placeholder="Search complaints by title or category"
                 />
               </div>
@@ -249,7 +590,7 @@ function AdminComplaints() {
                   id="adminStatusFilter"
                   className="admin-complaints-filter-field"
                   value={statusFilter}
-                  onChange={(event) => setStatusFilter(event.target.value)}
+                  onChange={handleStatusFilterChange}
                 >
                   <option value="All Statuses">All Statuses</option>
                   <option value="Reported">Reported</option>
@@ -270,7 +611,7 @@ function AdminComplaints() {
                   id="adminCategoryFilter"
                   className="admin-complaints-filter-field"
                   value={categoryFilter}
-                  onChange={(event) => setCategoryFilter(event.target.value)}
+                  onChange={handleCategoryFilterChange}
                 >
                   <option value="All Categories">All Categories</option>
                   {categoryOptions.map((category) => (
@@ -292,7 +633,7 @@ function AdminComplaints() {
                   id="adminPriorityFilter"
                   className="admin-complaints-filter-field"
                   value={priorityFilter}
-                  onChange={(event) => setPriorityFilter(event.target.value)}
+                  onChange={handlePriorityFilterChange}
                 >
                   <option value="All Priorities">All Priorities</option>
                   {priorityOptions.map((priority) => (
@@ -313,7 +654,7 @@ function AdminComplaints() {
             <div className="admin-complaints-view-toggle">
               <Button
                 variant={viewMode === 'table' ? 'primary' : 'secondary'}
-                onClick={() => setViewMode('table')}
+                onClick={handleTableViewClick}
               >
                 Table View
               </Button>
@@ -386,10 +727,24 @@ function AdminComplaints() {
                     {boardError}
                   </p>
                 )}
+                <BulkComplaintUpdates
+                  selectedComplaints={selectedComplaints}
+                  officers={officers}
+                  onBulkStatusChange={handleBulkStatusChange}
+                  onBulkPriorityChange={handleBulkPriorityChange}
+                  onBulkAssignmentChange={handleBulkAssignmentChange}
+                  isUpdating={updatingComplaintIds.length > 0}
+                  message={bulkMessage}
+                  messageType={bulkMessageType}
+                />
                 <Card className="admin-complaints-board-card">
                   <ComplaintKanbanBoard
                     complaints={filteredComplaints}
                     officers={officers}
+                    selectedComplaintIds={selectedComplaintIds}
+                    onComplaintSelectionChange={
+                      handleComplaintSelectionChange
+                    }
                     onStatusChange={handleKanbanStatusChange}
                     onAssignmentChange={handleKanbanAssignmentChange}
                     onPriorityChange={handleKanbanPriorityChange}
@@ -400,6 +755,7 @@ function AdminComplaints() {
                       handleResolutionNotesSavedRegistration
                     }
                     updatingComplaintIds={updatingComplaintIds}
+                    historyLogs={historyState.historyLogs}
                   />
                 </Card>
               </>

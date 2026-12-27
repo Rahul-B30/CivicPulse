@@ -55,6 +55,7 @@ function ComplaintForm() {
       userId: user.id,
       assignedTo: null,
       votes: 0,
+      createdAt: new Date().toISOString(),
     }
 
     setLoading(true)
