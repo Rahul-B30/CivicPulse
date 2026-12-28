@@ -20,12 +20,12 @@
 .admin-analytics-header-top h1 {
   margin: 0;
   font-size: 32px;
-  color: black;
+  color: var(--color-text);
 }
 
 .admin-analytics-header .admin-analytics-description {
   margin: 0;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .admin-analytics-header-top .analytics-csv-export {
@@ -34,16 +34,16 @@
 
 .admin-analytics-page .admin-analytics-status {
   margin: 0;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .admin-analytics-page .admin-analytics-error {
   margin: 0;
   padding: 12px 16px;
-  border: 1px solid red;
+  border: 1px solid var(--color-danger-border);
   border-radius: 6px;
-  color: red;
-  background-color: mistyrose;
+  color: var(--color-danger-text);
+  background-color: var(--color-danger-background);
 }
 
 .admin-analytics-page .admin-analytics-empty {
@@ -52,13 +52,13 @@
 
 .admin-analytics-empty .admin-analytics-empty-message {
   margin: 0;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .admin-analytics-sources h2 {
   margin: 0 0 12px;
   font-size: 20px;
-  color: black;
+  color: var(--color-text);
 }
 
 .admin-analytics-sources .admin-analytics-source-grid {
@@ -75,7 +75,7 @@
   margin: 0;
   font-size: 32px;
   font-weight: 700;
-  color: blue;
+  color: var(--color-accent);
 }
 
 @media (max-width: 768px) {

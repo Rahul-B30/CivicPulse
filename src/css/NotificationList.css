@@ -7,9 +7,9 @@
 .notification-list .notification-list-empty {
   margin: 0;
   padding: 20px;
-  border: 1px solid lightgray;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   text-align: center;
-  color: gray;
-  background-color: white;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface);
 }

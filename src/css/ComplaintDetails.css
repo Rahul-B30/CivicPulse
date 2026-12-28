@@ -18,46 +18,46 @@
 .complaint-details-header h1 {
   margin: 0 0 8px;
   font-size: 32px;
-  color: black;
+  color: var(--color-text);
 }
 
 .complaint-details-header .complaint-details-subtitle {
   margin: 0;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .complaint-details-header .details-back-link {
-  color: blue;
+  color: var(--color-accent);
   font-weight: 600;
   text-decoration: none;
 }
 
 .complaint-details-header .details-back-link:hover {
-  color: darkblue;
+  color: var(--color-accent-hover);
   text-decoration: none;
 }
 
 .complaint-details-page .complaint-details-status {
   margin: 0 0 16px;
-  color: blue;
+  color: var(--color-accent);
 }
 
 .complaint-details-page .complaint-details-error {
   margin: 0 0 16px;
   padding: 12px 16px;
-  border: 1px solid red;
+  border: 1px solid var(--color-danger-border);
   border-radius: 6px;
-  color: red;
-  background-color: white;
+  color: var(--color-danger-text);
+  background-color: var(--color-surface);
 }
 
 .complaint-details-page .complaint-details-success {
   margin: 0 0 16px;
   padding: 12px 16px;
-  border: 1px solid green;
+  border: 1px solid var(--color-success-border);
   border-radius: 6px;
-  color: darkgreen;
-  background-color: white;
+  color: var(--color-success-text);
+  background-color: var(--color-surface);
 }
 
 .complaint-details-page .complaint-details-message {
@@ -66,7 +66,7 @@
 
 .complaint-details-message .details-message-text {
   margin: 0;
-  color: red;
+  color: var(--color-danger-text);
 }
 
 .complaint-details-page .complaint-details-card .complaint-details-list {
@@ -78,7 +78,7 @@
   flex-wrap: wrap;
   gap: 8px;
   padding: 10px 0;
-  border-bottom: 1px solid lightgray;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .complaint-details-list .detail-row:last-child {
@@ -88,12 +88,12 @@
 .detail-row dt {
   min-width: 160px;
   font-weight: 600;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .detail-row dd {
   margin: 0;
-  color: black;
+  color: var(--color-text);
 }
 
 .detail-row .detail-description {
@@ -122,23 +122,23 @@
 .form-group .form-label {
   font-size: 14px;
   font-weight: 600;
-  color: black;
+  color: var(--color-text);
 }
 
 .form-group .form-field {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid gray;
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
   font: inherit;
-  color: black;
-  background-color: white;
+  color: var(--color-text);
+  background-color: var(--color-surface);
 }
 
 .form-group .form-field:focus {
-  outline: 2px solid blue;
+  outline: 2px solid var(--color-focus);
   outline-offset: 1px;
-  border-color: blue;
+  border-color: var(--color-accent);
 }
 
 .form-group textarea.form-field {
@@ -164,4 +164,57 @@
   .detail-row dt {
     min-width: 100%;
   }
+}
+
+.complaint-details-step {
+  display: flex;
+  flex-direction: column;
+}
+
+.complaint-details-step .complaint-details-step-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.complaint-details-step-group .complaint-details-step-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.complaint-details-step-group .complaint-details-step-field {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+}
+
+.complaint-details-step-group .complaint-details-step-field::placeholder {
+  color: var(--color-text-muted);
+}
+
+.complaint-details-step-group .complaint-details-step-field:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+  border-color: var(--color-accent);
+}
+
+.complaint-details-step-group .complaint-details-step-field[aria-invalid='true'] {
+  border-color: var(--color-danger-border);
+}
+
+.complaint-details-step-group textarea.complaint-details-step-field {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.complaint-details-step-group .complaint-details-step-error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-danger-text);
 }

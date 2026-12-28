@@ -10,7 +10,7 @@ function Sidebar() {
     { label: 'Dashboard', path: '/dashboard' },
     { label: 'My Complaints', path: '/complaints' },
     { label: 'Complaint Map', path: '/complaints/map' },
-    { label: 'Report an Issue', path: '/complaints/new' },
+    { label: 'Report Complaint', path: '/complaints/new' },
   ]
 
   let adminLinks = [

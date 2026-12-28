@@ -65,25 +65,36 @@ function ComplaintCategoryBreakdown({ complaints }) {
           >
             <CartesianGrid
               strokeDasharray="3 3"
-              stroke="lightgray"
+              stroke="var(--color-border)"
               vertical={false}
             />
             <XAxis
               dataKey="category"
-              stroke="gray"
-              tick={{ fill: 'black', fontSize: 12 }}
+              stroke="var(--color-border-strong)"
+              tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
             />
             <YAxis
               allowDecimals={false}
-              stroke="gray"
-              tick={{ fill: 'black', fontSize: 12 }}
+              stroke="var(--color-border-strong)"
+              tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
             />
             <Tooltip
-              cursor={{ fill: 'whitesmoke' }}
+              cursor={{ fill: 'var(--color-tooltip-cursor)' }}
+              contentStyle={{
+                backgroundColor: 'var(--color-surface)',
+                border: '1px solid var(--color-border)',
+                color: 'var(--color-text)',
+              }}
+              labelStyle={{ color: 'var(--color-text)' }}
+              itemStyle={{ color: 'var(--color-text)' }}
               labelFormatter={(label) => `Category: ${label}`}
               formatter={(value) => [value, 'Complaints']}
             />
-            <Bar dataKey="count" name="Complaints" fill="blue" />
+            <Bar
+              dataKey="count"
+              name="Complaints"
+              fill="var(--color-chart-primary)"
+            />
           </BarChart>
         </ResponsiveContainer>
       </div>

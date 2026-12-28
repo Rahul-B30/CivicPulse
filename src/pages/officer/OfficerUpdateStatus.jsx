@@ -153,19 +153,21 @@ function OfficerUpdateStatus() {
         </header>
 
         {loading && (
-          <p className="officer-update-status-loading">
+          <p className="officer-update-status-loading" role="status">
             Loading assigned complaints...
           </p>
         )}
 
         {!loading && error && (
-          <p className="officer-update-status-error">{error}</p>
+          <p className="officer-update-status-error" role="alert">
+            {error}
+          </p>
         )}
 
         {!loading && !error && (
           <section className="officer-update-status-list-section">
             {totalAssignedComplaints === 0 && (
-              <p className="officer-update-status-empty">
+              <p className="officer-update-status-empty" role="status">
                 No complaints are currently assigned to you.
               </p>
             )}

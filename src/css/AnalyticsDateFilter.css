@@ -5,9 +5,9 @@
   gap: 12px;
   margin-bottom: 24px;
   padding: 16px;
-  border: 1px solid lightgray;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background-color: white;
+  background-color: var(--color-surface);
 }
 
 .analytics-date-filter .input-group {
@@ -17,7 +17,7 @@
 .analytics-date-filter .analytics-date-filter-error {
   grid-column: 1 / -1;
   margin: 0;
-  color: red;
+  color: var(--color-danger-text);
 }
 
 @media (max-width: 768px) {

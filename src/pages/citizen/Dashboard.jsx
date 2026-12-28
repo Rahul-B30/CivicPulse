@@ -57,9 +57,17 @@ function Dashboard() {
         </p>
       </header>
 
-      {loading && <p className="dashboard-status">Loading complaints...</p>}
+      {loading && (
+        <p className="dashboard-status" role="status">
+          Loading complaints...
+        </p>
+      )}
 
-      {!loading && error && <p className="dashboard-error">{error}</p>}
+      {!loading && error && (
+        <p className="dashboard-error" role="alert">
+          {error}
+        </p>
+      )}
 
       {!loading && !error && (
         <>
@@ -78,7 +86,7 @@ function Dashboard() {
           </div>
 
           {totalComplaints === 0 && (
-            <p className="empty-state">
+            <p className="empty-state" role="status">
               You haven't submitted any complaints yet.
             </p>
           )}
@@ -89,15 +97,15 @@ function Dashboard() {
         <h2>Recent Activities</h2>
 
         {activityLoading && (
-          <p className="dashboard-status">Loading activities...</p>
+          <p className="dashboard-status" role="status">Loading activities...</p>
         )}
 
         {!activityLoading && activityError && (
-          <p className="dashboard-error">{activityError}</p>
+          <p className="dashboard-error" role="alert">{activityError}</p>
         )}
 
         {!activityLoading && !activityError && activityLogs.length === 0 && (
-          <p className="empty-state">No recent activities yet.</p>
+          <p className="empty-state" role="status">No recent activities yet.</p>
         )}
 
         {!activityLoading && !activityError && activityLogs.length > 0 && (
@@ -116,15 +124,15 @@ function Dashboard() {
         <h2>Recent Complaints</h2>
 
         {loading && (
-          <p className="dashboard-status">Loading complaints...</p>
+          <p className="dashboard-status" role="status">Loading complaints...</p>
         )}
 
         {!loading && error && (
-          <p className="dashboard-error">{error}</p>
+          <p className="dashboard-error" role="alert">{error}</p>
         )}
 
         {!loading && !error && complaints.length === 0 && (
-          <p className="empty-state">No complaints submitted yet.</p>
+          <p className="empty-state" role="status">No complaints submitted yet.</p>
         )}
 
         {!loading && !error && complaints.length > 0 && (

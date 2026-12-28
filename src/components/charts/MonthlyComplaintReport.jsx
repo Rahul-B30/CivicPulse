@@ -108,28 +108,47 @@ function MonthlyComplaintReport({ complaints }) {
           >
             <CartesianGrid
               strokeDasharray="3 3"
-              stroke="lightgray"
+              stroke="var(--color-border)"
               vertical={false}
             />
             <XAxis
               dataKey="monthLabel"
-              stroke="gray"
-              tick={{ fill: 'black', fontSize: 12 }}
+              stroke="var(--color-border-strong)"
+              tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
             />
             <YAxis
               allowDecimals={false}
-              stroke="gray"
-              tick={{ fill: 'black', fontSize: 12 }}
+              stroke="var(--color-border-strong)"
+              tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
             />
             <Tooltip
-              cursor={{ fill: 'whitesmoke' }}
+              cursor={{ fill: 'var(--color-tooltip-cursor)' }}
+              contentStyle={{
+                backgroundColor: 'var(--color-surface)',
+                border: '1px solid var(--color-border)',
+                color: 'var(--color-text)',
+              }}
+              labelStyle={{ color: 'var(--color-text)' }}
+              itemStyle={{ color: 'var(--color-text)' }}
               labelFormatter={(label) => `Month: ${label}`}
               formatter={(value, name) => [value, name]}
             />
             <Legend />
-            <Bar dataKey="reported" name="Reported" fill="blue" />
-            <Bar dataKey="inProgress" name="In Progress" fill="orange" />
-            <Bar dataKey="resolved" name="Resolved" fill="green" />
+            <Bar
+              dataKey="reported"
+              name="Reported"
+              fill="var(--color-chart-primary)"
+            />
+            <Bar
+              dataKey="inProgress"
+              name="In Progress"
+              fill="var(--color-chart-secondary)"
+            />
+            <Bar
+              dataKey="resolved"
+              name="Resolved"
+              fill="var(--color-chart-success)"
+            />
           </BarChart>
         </ResponsiveContainer>
       </div>

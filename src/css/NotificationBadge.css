@@ -10,6 +10,6 @@
   font-size: 12px;
   font-weight: 700;
   line-height: 1;
-  color: white;
-  background-color: red;
+  color: var(--color-on-primary);
+  background-color: var(--color-danger);
 }

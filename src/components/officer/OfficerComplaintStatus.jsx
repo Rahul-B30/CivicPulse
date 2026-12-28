@@ -168,17 +168,19 @@ function OfficerComplaintStatus({ complaint, onStatusUpdate }) {
       </form>
 
       {saving && (
-        <p className="officer-complaint-status-saving">
+        <p className="officer-complaint-status-saving" role="status">
           Saving status...
         </p>
       )}
 
       {!saving && displayedError && (
-        <p className="officer-complaint-status-error">{displayedError}</p>
+        <p className="officer-complaint-status-error" role="alert">
+          {displayedError}
+        </p>
       )}
 
       {!saving && !displayedError && successMessage && (
-        <p className="officer-complaint-status-success">
+        <p className="officer-complaint-status-success" role="status">
           {successMessage}
         </p>
       )}

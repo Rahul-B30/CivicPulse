@@ -12,26 +12,26 @@
 .admin-complaints-header h1 {
   margin: 0 0 8px;
   font-size: 32px;
-  color: black;
+  color: var(--color-text);
 }
 
 .admin-complaints-header .admin-complaints-subtitle {
   margin: 0;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .admin-complaints-page .admin-complaints-status {
   margin: 0 0 16px;
-  color: blue;
+  color: var(--color-accent);
 }
 
 .admin-complaints-page .admin-complaints-error {
   margin: 0 0 16px;
   padding: 12px 16px;
-  border: 1px solid red;
+  border: 1px solid var(--color-danger-border);
   border-radius: 6px;
-  color: red;
-  background-color: white;
+  color: var(--color-danger-text);
+  background-color: var(--color-surface);
 }
 
 .admin-complaints-page .admin-complaints-filters {
@@ -41,9 +41,9 @@
   gap: 12px;
   margin-bottom: 20px;
   padding: 16px;
-  border: 1px solid lightgray;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background-color: white;
+  background-color: var(--color-surface);
 }
 
 .admin-complaints-filters
@@ -61,23 +61,23 @@
 .admin-complaints-filter-group .admin-complaints-filter-label {
   font-size: 14px;
   font-weight: 600;
-  color: black;
+  color: var(--color-text);
 }
 
 .admin-complaints-filter-group .admin-complaints-filter-field {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid gray;
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
   font: inherit;
-  color: black;
-  background-color: white;
+  color: var(--color-text);
+  background-color: var(--color-surface);
 }
 
 .admin-complaints-filter-group .admin-complaints-filter-field:focus {
-  outline: 2px solid blue;
+  outline: 2px solid var(--color-focus);
   outline-offset: 1px;
-  border-color: blue;
+  border-color: var(--color-accent);
 }
 
 .admin-complaints-filters .admin-complaints-filter-actions .btn {
@@ -104,7 +104,7 @@
 
 .admin-complaints-empty .admin-complaints-empty-message {
   margin: 0;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .admin-complaints-page .admin-complaints-table-card {
@@ -133,18 +133,18 @@
 
 .admin-complaints-table th {
   padding: 8px 8px;
-  border-bottom: 1px solid lightgray;
+  border-bottom: 1px solid var(--color-border);
   text-align: left;
   font-weight: 600;
-  color: black;
-  background-color: whitesmoke;
+  color: var(--color-text);
+  background-color: var(--color-surface-muted);
 }
 
 .admin-complaints-table td {
   padding: 8px 8px;
-  border-bottom: 1px solid lightgray;
+  border-bottom: 1px solid var(--color-border);
   vertical-align: top;
-  color: black;
+  color: var(--color-text);
 }
 
 .admin-complaints-table td:last-child {
@@ -157,14 +157,14 @@
 }
 
 .admin-complaints-table tbody tr:hover {
-  background-color: whitesmoke;
+  background-color: var(--color-surface-hover);
 }
 
 .admin-complaints-table tbody tr:last-child td {
   border-bottom: none;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .admin-complaints-page .admin-complaints-filters {
     grid-template-columns: 1fr 1fr;
   }

@@ -9,5 +9,5 @@
 
 .monthly-complaint-report .monthly-complaint-report-empty {
   margin: 0;
-  color: gray;
+  color: var(--color-text-muted);
 }

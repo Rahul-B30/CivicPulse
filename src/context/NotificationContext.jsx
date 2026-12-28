@@ -13,6 +13,12 @@ import {
   fetchNotifications,
   markNotificationAsRead,
 } from '../features/notifications/notificationService.js'
+import {
+  getDefaultNotificationPreferences,
+  isNotificationTypeEnabled,
+  readNotificationPreferences,
+  saveNotificationPreferences,
+} from '../services/notificationPreferences.js'
 
 export let NotificationContext = createContext()
 
@@ -47,6 +53,26 @@ function filterNotificationsForUser(notificationData, user) {
       notification.recipientRole != null &&
       String(notification.recipientId) === String(user.id) &&
       notification.recipientRole === user.role,
+  )
+}
+
+function getUserNotificationPreferences(user, activeUserKey) {
+  if (activeUserKey === '') {
+    return getDefaultNotificationPreferences()
+  }
+
+  return readNotificationPreferences(user?.id)
+}
+
+function filterNotificationsByPreference(notificationData, preferences) {
+  if (!Array.isArray(notificationData)) {
+    return []
+  }
+
+  return notificationData.filter(
+    (notification) =>
+      notification != null &&
+      isNotificationTypeEnabled(preferences, notification.type),
   )
 }
 
@@ -108,7 +134,12 @@ function preserveLocalReadState(fetchedNotifications, currentNotifications) {
 
 export function NotificationProvider({ children }) {
   let { user } = useContext(AuthContext)
-  let [notifications, setNotifications] = useState([])
+  let activeUserKey = getUserKey(user)
+  let [recipientNotifications, setRecipientNotifications] = useState([])
+  let [preferencesState, setPreferencesState] = useState(() => ({
+    userKey: activeUserKey,
+    values: getUserNotificationPreferences(user, activeUserKey),
+  }))
   let [toast, setToast] = useState(null)
   let [loading, setLoading] = useState(true)
   let [error, setError] = useState('')
@@ -119,9 +150,13 @@ export function NotificationProvider({ children }) {
   let toastTimeoutRef = useRef(null)
   let seenNotificationIdsRef = useRef(new Set())
   let hasNotificationBaselineRef = useRef(false)
-  let activeUserKey = getUserKey(user)
   let activeUserKeyRef = useRef(activeUserKey)
   let notificationsUserKeyRef = useRef(activeUserKey)
+  let preferences =
+    preferencesState.userKey === activeUserKey
+      ? preferencesState.values
+      : getUserNotificationPreferences(user, activeUserKey)
+  let activePreferencesRef = useRef(preferences)
 
   useEffect(() => {
     isMountedRef.current = true
@@ -135,6 +170,10 @@ export function NotificationProvider({ children }) {
   useEffect(() => {
     activeUserKeyRef.current = activeUserKey
   }, [activeUserKey])
+
+  useEffect(() => {
+    activePreferencesRef.current = preferences
+  }, [preferences])
 
   let dismissToast = useCallback(() => {
     clearToastTimeout(toastTimeoutRef)
@@ -166,7 +205,7 @@ export function NotificationProvider({ children }) {
       setToast(null)
       seenNotificationIdsRef.current = new Set()
       hasNotificationBaselineRef.current = false
-      setNotifications([])
+      setRecipientNotifications([])
     }
 
     if (activeUserKey === '') {
@@ -194,9 +233,13 @@ export function NotificationProvider({ children }) {
         return
       }
 
-      let filteredNotifications = filterNotificationsForUser(
+      let userNotifications = filterNotificationsForUser(
         notificationData,
         user,
+      )
+      let enabledNotifications = filterNotificationsByPreference(
+        userNotifications,
+        activePreferencesRef.current,
       )
       let newNotifications = []
 
@@ -204,7 +247,7 @@ export function NotificationProvider({ children }) {
         notifyNewNotifications &&
         hasNotificationBaselineRef.current
       ) {
-        newNotifications = filteredNotifications.filter((notification) => {
+        newNotifications = enabledNotifications.filter((notification) => {
           if (notification == null || notification.id == null) {
             return false
           }
@@ -218,7 +261,7 @@ export function NotificationProvider({ children }) {
         })
       }
 
-      filteredNotifications.forEach((notification) => {
+      userNotifications.forEach((notification) => {
         if (notification != null && notification.id != null) {
           let normalizedId = String(notification.id).trim()
 
@@ -229,9 +272,9 @@ export function NotificationProvider({ children }) {
       })
       hasNotificationBaselineRef.current = true
 
-      setNotifications((currentNotifications) =>
+      setRecipientNotifications((currentNotifications) =>
         preserveLocalReadState(
-          filteredNotifications,
+          userNotifications,
           currentNotifications,
         ),
       )
@@ -250,7 +293,7 @@ export function NotificationProvider({ children }) {
         return
       }
 
-      setNotifications([])
+      setRecipientNotifications([])
       setError('Unable to load notifications. Please try again later.')
     } finally {
       if (requestSequenceRef.current === requestSequence) {
@@ -293,6 +336,10 @@ export function NotificationProvider({ children }) {
     }
   }, [activeUserKey, refreshNotifications])
 
+  let notifications = filterNotificationsByPreference(
+    recipientNotifications,
+    preferences,
+  )
   let unreadCount = notifications.filter(
     (notification) =>
       notification != null && notification.isRead !== true,
@@ -326,7 +373,7 @@ export function NotificationProvider({ children }) {
         return
       }
 
-      setNotifications((currentNotifications) =>
+      setRecipientNotifications((currentNotifications) =>
         Array.isArray(currentNotifications)
           ? currentNotifications.map((notification) =>
               notification != null &&
@@ -351,12 +398,49 @@ export function NotificationProvider({ children }) {
     }
   }
 
+  let updatePreferences = useCallback(
+    (nextPreferences) => {
+      if (activeUserKey === '' || user?.id == null) {
+        return {
+          success: false,
+          error: 'You must be logged in to update notification preferences.',
+        }
+      }
+
+      let savedPreferences = saveNotificationPreferences(
+        user.id,
+        nextPreferences,
+      )
+
+      if (savedPreferences == null) {
+        return {
+          success: false,
+          error: 'Unable to save notification preferences. Please try again.',
+        }
+      }
+
+      activePreferencesRef.current = savedPreferences
+      setPreferencesState({
+        userKey: activeUserKey,
+        values: savedPreferences,
+      })
+
+      return {
+        success: true,
+        preferences: savedPreferences,
+      }
+    },
+    [activeUserKey, user],
+  )
+
   let notificationValue = {
     notifications,
     unreadCount,
     loading,
     error,
     toast,
+    preferences,
+    updatePreferences,
     refreshNotifications,
     markAsRead,
     dismissToast,

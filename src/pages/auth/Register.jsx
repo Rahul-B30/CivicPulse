@@ -94,8 +94,16 @@ function Register() {
             required
           />
 
-          {errorMessage && <p className="register-error">{errorMessage}</p>}
-          {successMessage && <p className="register-success">{successMessage}</p>}
+          {errorMessage && (
+            <p className="register-error" role="alert">
+              {errorMessage}
+            </p>
+          )}
+          {successMessage && (
+            <p className="register-success" role="status">
+              {successMessage}
+            </p>
+          )}
 
           <Button type="submit">Register</Button>
         </form>

@@ -67,10 +67,17 @@ function ComplaintResolutionRate({ complaints }) {
               outerRadius="80%"
               paddingAngle={2}
             >
-              <Cell fill="green" />
-              <Cell fill="lightgray" />
+              <Cell fill="var(--color-chart-success)" />
+              <Cell fill="var(--color-chart-track)" />
             </Pie>
             <Tooltip
+              contentStyle={{
+                backgroundColor: 'var(--color-surface)',
+                border: '1px solid var(--color-border)',
+                color: 'var(--color-text)',
+              }}
+              labelStyle={{ color: 'var(--color-text)' }}
+              itemStyle={{ color: 'var(--color-text)' }}
               formatter={(value) => [value, 'Complaints']}
             />
           </PieChart>

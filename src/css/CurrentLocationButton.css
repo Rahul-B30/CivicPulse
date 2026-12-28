@@ -7,39 +7,39 @@
 .current-location-button .current-location-button-action {
   width: fit-content;
   padding: 10px 16px;
-  border: 1px solid blue;
+  border: 1px solid var(--color-primary);
   border-radius: 6px;
   font: inherit;
   font-weight: 600;
-  color: white;
-  background-color: blue;
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
   cursor: pointer;
 }
 
 .current-location-button .current-location-button-action:hover {
-  border-color: darkblue;
-  background-color: darkblue;
+  border-color: var(--color-primary-hover);
+  background-color: var(--color-primary-hover);
 }
 
 .current-location-button .current-location-button-action:disabled {
-  border-color: gray;
-  color: white;
-  background-color: gray;
+  border-color: var(--color-border-strong);
+  color: var(--color-on-primary);
+  background-color: var(--color-disabled-button);
   cursor: not-allowed;
 }
 
 .current-location-button .current-location-button-status {
   margin: 0;
-  color: blue;
+  color: var(--color-accent);
 }
 
 .current-location-button .current-location-button-error {
   margin: 0;
   padding: 10px 12px;
-  border: 1px solid red;
+  border: 1px solid var(--color-danger-border);
   border-radius: 6px;
-  color: red;
-  background-color: white;
+  color: var(--color-danger-text);
+  background-color: var(--color-surface);
 }
 
 @media (max-width: 480px) {

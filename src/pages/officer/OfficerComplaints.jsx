@@ -54,19 +54,21 @@ function OfficerComplaints() {
         </header>
 
         {loading && (
-          <p className="officer-complaints-status">
+          <p className="officer-complaints-status" role="status">
             Loading assigned complaints...
           </p>
         )}
 
         {!loading && error && (
-          <p className="officer-complaints-error">{error}</p>
+          <p className="officer-complaints-error" role="alert">
+            {error}
+          </p>
         )}
 
         {!loading && !error && (
           <section className="officer-assigned-complaints">
             {totalAssignedComplaints === 0 && (
-              <p className="officer-empty-state">
+              <p className="officer-empty-state" role="status">
                 No complaints are currently assigned to you.
               </p>
             )}

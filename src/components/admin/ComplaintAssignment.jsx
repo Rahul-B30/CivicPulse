@@ -148,15 +148,19 @@ function ComplaintAssignment({
       </form>
 
       {saving && (
-        <p className="complaint-assignment-status">
+        <p className="complaint-assignment-status" role="status">
           Updating assignment...
         </p>
       )}
       {!saving && successMessage && (
-        <p className="complaint-assignment-success">{successMessage}</p>
+        <p className="complaint-assignment-success" role="status">
+          {successMessage}
+        </p>
       )}
       {errorMessage && (
-        <p className="complaint-assignment-error">{errorMessage}</p>
+        <p className="complaint-assignment-error" role="alert">
+          {errorMessage}
+        </p>
       )}
     </div>
   )

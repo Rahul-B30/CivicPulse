@@ -10,12 +10,12 @@
   margin: 0 0 8px;
   font-size: 32px;
   font-weight: 700;
-  color: blue;
+  color: var(--color-accent);
 }
 
 .complaint-resolution-rate-summary .complaint-resolution-rate-supporting {
   margin: 0;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .complaint-resolution-rate .complaint-resolution-rate-chart {
@@ -25,5 +25,5 @@
 
 .complaint-resolution-rate .complaint-resolution-rate-empty {
   margin: 0;
-  color: gray;
+  color: var(--color-text-muted);
 }

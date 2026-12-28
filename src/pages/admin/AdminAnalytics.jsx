@@ -142,16 +142,20 @@ function AdminAnalytics() {
         </header>
 
         {loading && (
-          <p className="admin-analytics-status">Loading analytics data...</p>
+          <p className="admin-analytics-status" role="status">
+            Loading analytics data...
+          </p>
         )}
 
         {!loading && error && (
-          <p className="admin-analytics-error">{error}</p>
+          <p className="admin-analytics-error" role="alert">
+            {error}
+          </p>
         )}
 
         {!loading && !error && !hasAnalyticsData && (
           <Card className="admin-analytics-empty">
-            <p className="admin-analytics-empty-message">
+            <p className="admin-analytics-empty-message" role="status">
               No analytics data is available yet.
             </p>
           </Card>

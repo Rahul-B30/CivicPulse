@@ -12,38 +12,38 @@
 .officer-update-status .officer-update-status-header h1 {
   margin: 0 0 8px;
   font-size: 32px;
-  color: black;
+  color: var(--color-text);
 }
 
 .officer-update-status .officer-update-status-description {
   margin: 0;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .officer-update-status .officer-update-status-loading {
   margin: 0;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .officer-update-status .officer-update-status-error {
   margin: 0;
   padding: 12px 16px;
-  border: 1px solid red;
+  border: 1px solid var(--color-danger-border);
   border-radius: 6px;
-  color: red;
-  background-color: mistyrose;
+  color: var(--color-danger-text);
+  background-color: var(--color-danger-background);
 }
 
 .officer-update-status .officer-update-status-list-section {
   padding: 20px;
-  border: 1px solid lightgray;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background-color: white;
+  background-color: var(--color-surface);
 }
 
 .officer-update-status-list-section .officer-update-status-empty {
   margin: 0;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .officer-update-status-list-section .officer-update-status-list {
@@ -54,27 +54,27 @@
 
 .officer-update-status-list .officer-update-status-item {
   padding: 16px;
-  border: 1px solid lightgray;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background-color: whitesmoke;
+  background-color: var(--color-surface-muted);
 }
 
 .officer-update-status-item .officer-update-status-id {
   margin: 0 0 4px;
   font-size: 12px;
   font-weight: 600;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .officer-update-status-item h2 {
   margin: 0 0 12px;
   font-size: 18px;
-  color: blue;
+  color: var(--color-accent);
 }
 
 .officer-update-status-item p {
   margin: 0 0 8px;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .officer-update-status-item p:last-child {

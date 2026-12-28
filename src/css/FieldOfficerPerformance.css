@@ -9,7 +9,7 @@
 
 .field-officer-performance .field-officer-performance-empty {
   margin: 0;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .field-officer-performance .field-officer-performance-list {
@@ -23,8 +23,8 @@
   flex-wrap: wrap;
   gap: 12px;
   padding: 8px 0;
-  border-top: 1px solid lightgray;
-  color: black;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
 }
 
 .field-officer-performance-list-item strong {
@@ -32,15 +32,15 @@
 }
 
 .field-officer-performance-list-item span {
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .field-officer-performance-tooltip {
   padding: 8px 12px;
-  border: 1px solid lightgray;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
-  background-color: white;
-  color: black;
+  background-color: var(--color-surface);
+  color: var(--color-text);
 }
 
 .field-officer-performance-tooltip p {

@@ -1,3 +1,86 @@
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-body-background: rgb(248, 250, 252);
+  --color-body-text: rgb(31, 41, 55);
+  --color-background: whitesmoke;
+  --color-surface: white;
+  --color-surface-muted: whitesmoke;
+  --color-surface-hover: whitesmoke;
+  --color-surface-disabled: lightgray;
+  --color-text: black;
+  --color-text-muted: #595959;
+  --color-border: lightgray;
+  --color-border-strong: gray;
+  --color-primary: blue;
+  --color-primary-hover: darkblue;
+  --color-accent: blue;
+  --color-accent-hover: darkblue;
+  --color-accent-soft: aliceblue;
+  --color-on-primary: white;
+  --color-focus: blue;
+  --color-danger: firebrick;
+  --color-danger-hover: darkred;
+  --color-danger-text: firebrick;
+  --color-danger-border: firebrick;
+  --color-danger-background: mistyrose;
+  --color-success-text: darkgreen;
+  --color-success-border: green;
+  --color-warning: sienna;
+  --color-warning-text: sienna;
+  --color-highlight: lightyellow;
+  --color-overlay: gray;
+  --color-shadow: lightgray;
+  --color-modal-shadow: gray;
+  --color-disabled-button: dimgray;
+  --color-chart-primary: blue;
+  --color-chart-secondary: sienna;
+  --color-chart-success: green;
+  --color-chart-track: lightgray;
+  --color-tooltip-cursor: whitesmoke;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-body-background: rgb(18, 18, 18);
+  --color-body-text: white;
+  --color-background: rgb(18, 18, 18);
+  --color-surface: rgb(30, 30, 30);
+  --color-surface-muted: rgb(40, 40, 40);
+  --color-surface-hover: rgb(58, 58, 58);
+  --color-surface-disabled: rgb(55, 55, 55);
+  --color-text: white;
+  --color-text-muted: lightgray;
+  --color-border: dimgray;
+  --color-border-strong: gray;
+  --color-primary: royalblue;
+  --color-primary-hover: mediumblue;
+  --color-accent: lightskyblue;
+  --color-accent-hover: deepskyblue;
+  --color-accent-soft: rgb(28, 52, 76);
+  --color-on-primary: white;
+  --color-focus: lightskyblue;
+  --color-danger: crimson;
+  --color-danger-hover: firebrick;
+  --color-danger-text: tomato;
+  --color-danger-border: tomato;
+  --color-danger-background: rgb(64, 24, 24);
+  --color-success-text: lightgreen;
+  --color-success-border: lightgreen;
+  --color-warning: orange;
+  --color-warning-text: orange;
+  --color-highlight: rgb(60, 54, 24);
+  --color-overlay: rgba(0, 0, 0, 0.65);
+  --color-shadow: black;
+  --color-modal-shadow: black;
+  --color-disabled-button: dimgray;
+  --color-chart-primary: deepskyblue;
+  --color-chart-secondary: orange;
+  --color-chart-success: lightgreen;
+  --color-chart-track: dimgray;
+  --color-tooltip-cursor: rgb(55, 55, 55);
+}
+
 *,
 *::before,
 *::after {
@@ -8,8 +91,8 @@ body {
   margin: 0;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
-  color: #1f2937;
-  background-color: #f8fafc;
+  color: var(--color-body-text);
+  background-color: var(--color-body-background);
 }
 
 h1 {

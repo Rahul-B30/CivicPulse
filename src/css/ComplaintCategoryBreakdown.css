@@ -9,5 +9,5 @@
 
 .complaint-category-breakdown .complaint-category-breakdown-empty {
   margin: 0;
-  color: gray;
+  color: var(--color-text-muted);
 }

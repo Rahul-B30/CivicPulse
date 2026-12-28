@@ -1,0 +1,98 @@
+.notification-preferences-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 560px;
+}
+
+.notification-preferences-form .notification-preferences-fieldset {
+  margin: 0 0 16px;
+  padding: 0;
+  border: none;
+}
+
+.notification-preferences-form .notification-preferences-legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.notification-preferences-form .notification-preferences-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notification-preferences-options .notification-preferences-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background-color: var(--color-surface-muted);
+  cursor: pointer;
+}
+
+.notification-preferences-option:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.notification-preferences-option input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.notification-preferences-option input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.notification-preferences-option .notification-preferences-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notification-preferences-option-text .notification-preferences-option-label {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.notification-preferences-option-text .notification-preferences-option-description {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.notification-preferences-form .notification-preferences-error {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-danger-border);
+  border-radius: 6px;
+  color: var(--color-danger-text);
+  background-color: var(--color-surface);
+}
+
+.notification-preferences-form .notification-preferences-success {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-success-border);
+  border-radius: 6px;
+  color: var(--color-success-text);
+  background-color: var(--color-surface);
+}
+
+.notification-preferences-form .btn {
+  align-self: flex-start;
+}
+
+@media (max-width: 600px) {
+  .notification-preferences-options .notification-preferences-option {
+    padding: 10px;
+  }
+}

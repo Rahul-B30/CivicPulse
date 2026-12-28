@@ -244,19 +244,25 @@ function ComplaintMap() {
       />
 
       {nearbyMessage && (
-        <p className="complaint-map-empty">{nearbyMessage}</p>
+        <p className="complaint-map-empty" role="alert">
+          {nearbyMessage}
+        </p>
       )}
 
       {loading && (
-        <p className="complaint-map-status">Loading complaints...</p>
+        <p className="complaint-map-status" role="status">
+          Loading complaints...
+        </p>
       )}
 
       {!loading && error && (
-        <p className="complaint-map-error">{error}</p>
+        <p className="complaint-map-error" role="alert">
+          {error}
+        </p>
       )}
 
       {!loading && !error && complaints.length === 0 && (
-        <p className="complaint-map-empty">
+        <p className="complaint-map-empty" role="status">
           No complaints have been reported yet.
         </p>
       )}
@@ -265,7 +271,7 @@ function ComplaintMap() {
         !error &&
         complaints.length > 0 &&
         complaintsWithLocations.length === 0 && (
-          <p className="complaint-map-empty">
+          <p className="complaint-map-empty" role="status">
             No complaints have valid location coordinates to display on the
             map.
           </p>
@@ -275,7 +281,7 @@ function ComplaintMap() {
         !error &&
         complaintsWithLocations.length > 0 &&
         statusFilteredComplaints.length === 0 && (
-          <p className="complaint-map-empty">
+          <p className="complaint-map-empty" role="status">
             No complaints found for this status.
           </p>
         )}
@@ -286,7 +292,7 @@ function ComplaintMap() {
         showNearby &&
         currentLocationPosition &&
         filteredComplaints.length === 0 && (
-          <p className="complaint-map-empty">
+          <p className="complaint-map-empty" role="status">
             No complaints found within 10 km of your current location.
           </p>
         )}

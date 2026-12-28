@@ -100,33 +100,40 @@ function FieldOfficerPerformance({ complaints, officers }) {
           >
             <CartesianGrid
               strokeDasharray="3 3"
-              stroke="lightgray"
+              stroke="var(--color-border)"
               vertical={false}
             />
             <XAxis
               dataKey="name"
-              stroke="gray"
-              tick={{ fill: 'black', fontSize: 12 }}
+              stroke="var(--color-border-strong)"
+              tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
             />
             <YAxis
               allowDecimals={false}
-              stroke="gray"
-              tick={{ fill: 'black', fontSize: 12 }}
+              stroke="var(--color-border-strong)"
+              tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
             />
             <Tooltip
-              cursor={{ fill: 'whitesmoke' }}
+              cursor={{ fill: 'var(--color-tooltip-cursor)' }}
+              contentStyle={{
+                backgroundColor: 'var(--color-surface)',
+                border: '1px solid var(--color-border)',
+                color: 'var(--color-text)',
+              }}
+              labelStyle={{ color: 'var(--color-text)' }}
+              itemStyle={{ color: 'var(--color-text)' }}
               content={<OfficerPerformanceTooltip />}
             />
             <Legend />
             <Bar
               dataKey="resolvedComplaints"
               name="Resolved"
-              fill="green"
+              fill="var(--color-chart-success)"
             />
             <Bar
               dataKey="pendingComplaints"
               name="Pending"
-              fill="orange"
+              fill="var(--color-chart-secondary)"
             />
           </BarChart>
         </ResponsiveContainer>

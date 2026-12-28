@@ -176,17 +176,19 @@ function ComplaintStatusPriority({ complaint, onComplaintUpdated }) {
       </form>
 
       {saving && (
-        <p className="complaint-status-priority-status">
+        <p className="complaint-status-priority-status" role="status">
           Saving changes...
         </p>
       )}
       {!saving && successMessage && (
-        <p className="complaint-status-priority-success">
+        <p className="complaint-status-priority-success" role="status">
           {successMessage}
         </p>
       )}
       {errorMessage && (
-        <p className="complaint-status-priority-error">{errorMessage}</p>
+        <p className="complaint-status-priority-error" role="alert">
+          {errorMessage}
+        </p>
       )}
     </div>
   )

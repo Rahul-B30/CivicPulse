@@ -1,0 +1,43 @@
+.complaint-category {
+  display: flex;
+  flex-direction: column;
+}
+
+.complaint-category .complaint-category-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.complaint-category-group .complaint-category-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.complaint-category-group .complaint-category-field {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+}
+
+.complaint-category-group .complaint-category-field:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+  border-color: var(--color-accent);
+}
+
+.complaint-category-group .complaint-category-field[aria-invalid='true'] {
+  border-color: var(--color-danger-border);
+}
+
+.complaint-category-group .complaint-category-error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-danger-text);
+}

@@ -7,51 +7,51 @@
 .location-picker .location-picker-button {
   width: fit-content;
   padding: 10px 16px;
-  border: 1px solid blue;
+  border: 1px solid var(--color-primary);
   border-radius: 6px;
   font: inherit;
   font-weight: 600;
-  color: white;
-  background-color: blue;
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
   cursor: pointer;
 }
 
 .location-picker .location-picker-button:hover {
-  border-color: darkblue;
-  background-color: darkblue;
+  border-color: var(--color-primary-hover);
+  background-color: var(--color-primary-hover);
 }
 
 .location-picker .location-picker-button:disabled {
-  border-color: gray;
-  color: white;
-  background-color: gray;
+  border-color: var(--color-border-strong);
+  color: var(--color-on-primary);
+  background-color: var(--color-disabled-button);
   cursor: not-allowed;
 }
 
 .location-picker .location-picker-loading {
   margin: 0;
-  color: blue;
+  color: var(--color-accent);
 }
 
 .location-picker .location-picker-error {
   margin: 0;
   padding: 10px 12px;
-  border: 1px solid red;
+  border: 1px solid var(--color-danger-border);
   border-radius: 6px;
-  color: red;
-  background-color: white;
+  color: var(--color-danger-text);
+  background-color: var(--color-surface);
 }
 
 .location-picker .location-picker-coordinates {
   padding: 10px 12px;
-  border: 1px solid lightgray;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
-  background-color: whitesmoke;
+  background-color: var(--color-surface-muted);
 }
 
 .location-picker .location-picker-coordinates p {
   margin: 0 0 4px;
-  color: black;
+  color: var(--color-text);
 }
 
 .location-picker .location-picker-coordinates p:last-child {

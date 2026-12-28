@@ -382,7 +382,11 @@ function ComplaintKanbanBoard({
   return (
     <section className="complaint-kanban-board" aria-label="Complaint Kanban Board">
       <header className="complaint-kanban-board-header">
-        <p className="complaint-kanban-board-selected-count">
+        <p
+          className="complaint-kanban-board-selected-count"
+          aria-live="polite"
+          aria-atomic="true"
+        >
           Selected complaints: {selectedComplaintCount}
         </p>
       </header>

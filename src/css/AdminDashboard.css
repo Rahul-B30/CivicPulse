@@ -12,26 +12,26 @@
 .admin-dashboard .admin-dashboard-header h1 {
   margin: 0 0 8px;
   font-size: 32px;
-  color: black;
+  color: var(--color-text);
 }
 
 .admin-dashboard .admin-dashboard-description {
   margin: 0;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .admin-dashboard .admin-dashboard-status {
   margin: 0;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .admin-dashboard .admin-dashboard-error {
   margin: 0;
   padding: 12px 16px;
-  border: 1px solid red;
+  border: 1px solid var(--color-danger-border);
   border-radius: 6px;
-  color: red;
-  background-color: mistyrose;
+  color: var(--color-danger-text);
+  background-color: var(--color-danger-background);
 }
 
 .admin-dashboard .admin-summary-grid {
@@ -53,25 +53,25 @@
   margin: 0;
   font-size: 32px;
   font-weight: 700;
-  color: blue;
+  color: var(--color-accent);
 }
 
 .admin-dashboard .admin-recent-complaints {
   padding: 20px;
-  border: 1px solid lightgray;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background-color: white;
+  background-color: var(--color-surface);
 }
 
 .admin-recent-complaints h2 {
   margin: 0 0 12px;
   font-size: 20px;
-  color: black;
+  color: var(--color-text);
 }
 
 .admin-recent-complaints .admin-empty-state {
   margin: 0;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .admin-recent-complaints .admin-complaint-list {
@@ -82,20 +82,20 @@
 
 .admin-complaint-list .admin-complaint-item {
   padding: 16px;
-  border: 1px solid lightgray;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background-color: whitesmoke;
+  background-color: var(--color-surface-muted);
 }
 
 .admin-complaint-item h3 {
   margin: 0 0 12px;
   font-size: 18px;
-  color: blue;
+  color: var(--color-accent);
 }
 
 .admin-complaint-item p {
   margin: 0 0 8px;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .admin-complaint-item p:last-child {

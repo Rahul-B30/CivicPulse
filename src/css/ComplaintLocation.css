@@ -1,0 +1,78 @@
+.complaint-location {
+  display: flex;
+  flex-direction: column;
+}
+
+.complaint-location .complaint-location-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.complaint-location-group .complaint-location-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.complaint-location-group .complaint-location-field {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+}
+
+.complaint-location-group .complaint-location-field::placeholder {
+  color: var(--color-text-muted);
+}
+
+.complaint-location-group .complaint-location-field:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+  border-color: var(--color-accent);
+}
+
+.complaint-location-group .complaint-location-field[aria-invalid='true'] {
+  border-color: var(--color-danger-border);
+}
+
+.complaint-location-group .complaint-location-error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-danger-text);
+}
+
+.complaint-location .complaint-location-detection {
+  margin-bottom: 16px;
+}
+
+.complaint-location .complaint-location-detection .location-picker {
+  margin-bottom: 0;
+}
+
+.complaint-location .complaint-location-selected {
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background-color: var(--color-surface-muted);
+}
+
+.complaint-location-selected .complaint-location-selected-title {
+  margin: 0 0 8px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.complaint-location-selected .complaint-location-selected-line {
+  margin: 0 0 4px;
+  color: var(--color-text);
+}
+
+.complaint-location-selected .complaint-location-selected-line:last-child {
+  margin-bottom: 0;
+}

@@ -58,20 +58,30 @@ function createTestUsers() {
     },
   ]
 
+  let hasChanges = false
+  let normalizedTestEmail = (email) =>
+    String(email || '').trim().toLowerCase()
+
   testUsers.forEach((testUser) => {
-    let emailExists = registeredUsers.some(
-      (registeredUser) => registeredUser.email === testUser.email,
+    let testEmail = normalizedTestEmail(testUser.email)
+    let accountExists = registeredUsers.some(
+      (registeredUser) =>
+        String(registeredUser?.id) === String(testUser.id) ||
+        normalizedTestEmail(registeredUser?.email) === testEmail,
     )
 
-    if (!emailExists) {
+    if (!accountExists) {
       registeredUsers.push(testUser)
+      hasChanges = true
     }
   })
 
-  localStorage.setItem(
-    REGISTERED_USERS_KEY,
-    JSON.stringify(registeredUsers),
-  )
+  if (hasChanges) {
+    localStorage.setItem(
+      REGISTERED_USERS_KEY,
+      JSON.stringify(registeredUsers),
+    )
+  }
 }
 
 export function AuthProvider({ children }) {
@@ -151,6 +161,58 @@ export function AuthProvider({ children }) {
     }
   }
 
+  let updateProfile = (name, email) => {
+    if (!user) {
+      return { success: false, error: 'You must be logged in to update your profile.' }
+    }
+
+    let normalizedName = String(name || '').trim()
+    let normalizedEmail = String(email || '').trim().toLowerCase()
+
+    if (!normalizedName || !normalizedEmail) {
+      return { success: false, error: 'Name and email are required.' }
+    }
+
+    let registeredUsers = readRegisteredUsers()
+    let accountIndex = registeredUsers.findIndex(
+      (registeredUser) => String(registeredUser?.id) === String(user.id),
+    )
+
+    if (accountIndex === -1) {
+      return { success: false, error: 'Unable to find your account.' }
+    }
+
+    let emailExists = registeredUsers.some(
+      (registeredUser) =>
+        String(registeredUser?.id) !== String(user.id) &&
+        String(registeredUser?.email || '').trim().toLowerCase() === normalizedEmail,
+    )
+
+    if (emailExists) {
+      return { success: false, error: 'This email is already registered.' }
+    }
+
+    let existingAccount = registeredUsers[accountIndex]
+    let updatedAccount = {
+      ...existingAccount,
+      name: normalizedName,
+      email: normalizedEmail,
+    }
+    let updatedUsers = [...registeredUsers]
+    updatedUsers[accountIndex] = updatedAccount
+    localStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify(updatedUsers))
+
+    let updatedUser = {
+      id: updatedAccount.id,
+      name: updatedAccount.name,
+      email: updatedAccount.email,
+      role: updatedAccount.role,
+    }
+
+    setUser(updatedUser)
+    return { success: true, user: updatedUser }
+  }
+
   let logout = () => {
     setUser(null)
     localStorage.removeItem(USER_SESSION_KEY)
@@ -162,6 +224,7 @@ export function AuthProvider({ children }) {
     user,
     login,
     register,
+    updateProfile,
     logout,
     isAuthenticated,
   }

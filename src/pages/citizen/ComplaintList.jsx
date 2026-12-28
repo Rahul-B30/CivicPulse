@@ -86,13 +86,21 @@ function ComplaintList() {
         </p>
       </header>
 
-      {loading && <p className="complaint-list-status">Loading complaints...</p>}
+      {loading && (
+        <p className="complaint-list-status" role="status">
+          Loading complaints...
+        </p>
+      )}
 
-      {!loading && error && <p className="complaint-list-error">{error}</p>}
+      {!loading && error && (
+        <p className="complaint-list-error" role="alert">
+          {error}
+        </p>
+      )}
 
       {!loading && !error && citizenComplaints.length === 0 && (
         <Card className="complaint-list-empty">
-          <p className="complaint-empty-message">
+          <p className="complaint-empty-message" role="status">
             You have not submitted any complaints yet.
           </p>
         </Card>
@@ -175,7 +183,7 @@ function ComplaintList() {
 
       {!loading && !error && citizenComplaints.length > 0 && filteredComplaints.length === 0 && (
         <Card className="complaint-list-empty">
-          <p className="complaint-empty-message">
+          <p className="complaint-empty-message" role="status">
             No complaints match your search or filters.
           </p>
         </Card>

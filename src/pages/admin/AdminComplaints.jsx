@@ -598,16 +598,20 @@ function AdminComplaints() {
         />
 
         {loading && (
-          <p className="admin-complaints-status">Loading complaints...</p>
+          <p className="admin-complaints-status" role="status">
+            Loading complaints...
+          </p>
         )}
 
         {!loading && error && (
-          <p className="admin-complaints-error">{error}</p>
+          <p className="admin-complaints-error" role="alert">
+            {error}
+          </p>
         )}
 
         {!loading && !error && complaints.length === 0 && (
           <Card className="admin-complaints-empty">
-            <p className="admin-complaints-empty-message">
+            <p className="admin-complaints-empty-message" role="status">
               No complaints have been reported yet.
             </p>
           </Card>
@@ -716,7 +720,7 @@ function AdminComplaints() {
 
             {filteredComplaints.length === 0 && (
               <Card className="admin-complaints-empty">
-                <p className="admin-complaints-empty-message">
+                <p className="admin-complaints-empty-message" role="status">
                   No complaints match your search or filters.
                 </p>
               </Card>
@@ -771,7 +775,10 @@ function AdminComplaints() {
             {filteredComplaints.length > 0 && viewMode === 'board' && (
               <>
                 {boardError && (
-                  <p className="admin-complaints-error admin-complaints-board-error">
+                  <p
+                    className="admin-complaints-error admin-complaints-board-error"
+                    role="alert"
+                  >
                     {boardError}
                   </p>
                 )}

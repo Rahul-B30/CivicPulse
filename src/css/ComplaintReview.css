@@ -1,0 +1,125 @@
+.complaint-review {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.complaint-review .complaint-review-warning {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-warning);
+  border-radius: 6px;
+  color: var(--color-warning-text);
+  background-color: var(--color-highlight);
+}
+
+.complaint-review .complaint-review-section {
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background-color: var(--color-surface-muted);
+}
+
+.complaint-review-section h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: var(--color-text);
+}
+
+.complaint-review-section .complaint-review-value {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.complaint-review-section .complaint-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.complaint-review-list .complaint-review-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.complaint-review-row dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.complaint-review-row dd {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.complaint-review-row .complaint-review-description {
+  white-space: pre-wrap;
+}
+
+.complaint-review-section .complaint-review-empty {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.complaint-review-section .complaint-review-evidence-count {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.complaint-review-section .complaint-review-evidence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.complaint-review-evidence-list .complaint-review-evidence-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background-color: var(--color-surface);
+}
+
+.complaint-review-evidence-item .complaint-review-thumbnail {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  object-fit: cover;
+  background-color: var(--color-surface-muted);
+}
+
+.complaint-review-evidence-item .complaint-review-evidence-name {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .complaint-review-evidence-list .complaint-review-evidence-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .complaint-review-evidence-item .complaint-review-thumbnail {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+  }
+}

@@ -85,13 +85,15 @@ function AdminDashboard() {
         </header>
 
         {loading && (
-          <p className="admin-dashboard-status">
+          <p className="admin-dashboard-status" role="status">
             Loading dashboard data...
           </p>
         )}
 
         {!loading && error && (
-          <p className="admin-dashboard-error">{error}</p>
+          <p className="admin-dashboard-error" role="alert">
+            {error}
+          </p>
         )}
 
         {!loading && !error && (
@@ -149,7 +151,7 @@ function AdminDashboard() {
               <h2>Recent Complaints</h2>
 
               {complaints.length === 0 && (
-                <p className="admin-empty-state">
+                <p className="admin-empty-state" role="status">
                   No complaints have been reported yet.
                 </p>
               )}

@@ -174,24 +174,40 @@ function ComplaintDetails() {
       </header>
 
       {successMessage && (
-        <p className="complaint-details-success">{successMessage}</p>
+        <p className="complaint-details-success" role="status">
+          {successMessage}
+        </p>
       )}
 
-      {actionError && <p className="complaint-details-error">{actionError}</p>}
+      {actionError && (
+        <p className="complaint-details-error" role="alert">
+          {actionError}
+        </p>
+      )}
 
-      {loading && <p className="complaint-details-status">Loading complaint details...</p>}
+      {loading && (
+        <p className="complaint-details-status" role="status">
+          Loading complaint details...
+        </p>
+      )}
 
-      {!loading && error && <p className="complaint-details-error">{error}</p>}
+      {!loading && error && (
+        <p className="complaint-details-error" role="alert">
+          {error}
+        </p>
+      )}
 
       {!loading && !error && notFound && (
         <Card className="complaint-details-message">
-          <p className="details-message-text">Complaint not found.</p>
+          <p className="details-message-text" role="alert">
+            Complaint not found.
+          </p>
         </Card>
       )}
 
       {!loading && !error && !notFound && complaint && !isOwner && (
         <Card className="complaint-details-message">
-          <p className="details-message-text">
+          <p className="details-message-text" role="alert">
             Access denied. You can only view your own complaints.
           </p>
         </Card>

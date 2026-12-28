@@ -9,35 +9,35 @@
   gap: 16px;
   max-width: 360px;
   padding: 12px 16px;
-  border: 1px solid lightgray;
-  border-left: 4px solid blue;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
   border-radius: 8px;
-  color: black;
-  background-color: white;
-  box-shadow: 0 2px 8px lightgray;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  box-shadow: 0 2px 8px var(--color-shadow);
 }
 
 .notification-toast.notification-toast--success {
-  border-left-color: green;
+  border-left-color: var(--color-success-border);
 }
 
 .notification-toast.notification-toast--error {
-  border-left-color: red;
+  border-left-color: var(--color-danger-border);
 }
 
 .notification-toast.notification-toast--info {
-  border-left-color: blue;
+  border-left-color: var(--color-accent);
 }
 
 .notification-toast .notification-toast-message {
   margin: 0;
-  color: black;
+  color: var(--color-text);
 }
 
 .notification-toast .notification-toast-close {
   padding: 0;
   border: none;
-  color: gray;
+  color: var(--color-text-muted);
   background-color: transparent;
   font-size: 20px;
   line-height: 1;
@@ -45,7 +45,7 @@
 }
 
 .notification-toast .notification-toast-close:hover {
-  color: black;
+  color: var(--color-text);
 }
 
 @media (max-width: 600px) {

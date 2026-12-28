@@ -1,13 +1,7 @@
 import api from '../../services/api.js'
+import { NOTIFICATION_TYPES } from '../../services/notificationPreferences.js'
 
 let validRecipientRoles = ['citizen', 'admin', 'officer']
-let validNotificationTypes = [
-  'submitted',
-  'assigned',
-  'status updated',
-  'resolved',
-  'comment',
-]
 let registeredUsersStorageKey = 'civicpulse_users'
 
 function hasValue(value) {
@@ -222,7 +216,7 @@ function getNotificationValidationMessage(notificationData) {
 
   let notificationType = String(notificationData.type).trim()
 
-  if (!validNotificationTypes.includes(notificationType)) {
+  if (!NOTIFICATION_TYPES.includes(notificationType)) {
     return 'Notification type must be submitted, assigned, status updated, resolved, or comment.'
   }
 

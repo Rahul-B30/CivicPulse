@@ -74,13 +74,15 @@ function OfficerDashboard() {
         </header>
 
         {loading && (
-          <p className="officer-dashboard-status">
+          <p className="officer-dashboard-status" role="status">
             Loading assigned complaints...
           </p>
         )}
 
         {!loading && error && (
-          <p className="officer-dashboard-error">{error}</p>
+          <p className="officer-dashboard-error" role="alert">
+            {error}
+          </p>
         )}
 
         {!loading && !error && (
@@ -121,7 +123,7 @@ function OfficerDashboard() {
             </div>
 
             {totalAssignedComplaints === 0 && (
-              <p className="officer-empty-state">
+              <p className="officer-empty-state" role="status">
                 No complaints are currently assigned to you.
               </p>
             )}

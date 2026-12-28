@@ -67,7 +67,7 @@ function CurrentLocationButton({ onLocationSelect }) {
       </button>
 
       {loading && (
-        <p className="current-location-button-status">
+        <p className="current-location-button-status" role="status">
           Getting your current location...
         </p>
       )}

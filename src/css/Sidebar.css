@@ -4,15 +4,15 @@
   width: 240px;
   min-height: auto;
   padding: 20px 16px;
-  background-color: white;
-  border-right: 1px solid lightgray;
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
 }
 
 .sidebar .sidebar-title {
   margin: 0 0 20px;
   font-size: 22px;
   font-weight: 700;
-  color: blue;
+  color: var(--color-accent);
 }
 
 .sidebar .sidebar-nav {
@@ -36,19 +36,19 @@
   display: block;
   padding: 10px 12px;
   border-radius: 6px;
-  color: black;
+  color: var(--color-text);
   text-decoration: none;
 }
 
 .sidebar-list .sidebar-link:hover {
-  color: blue;
-  background-color: whitesmoke;
+  color: var(--color-accent);
+  background-color: var(--color-surface-hover);
 }
 
 .sidebar-list .sidebar-link.active {
   font-weight: 600;
-  color: white;
-  background-color: blue;
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
 }
 
 @media (max-width: 768px) {
@@ -56,7 +56,7 @@
     width: 100%;
     min-height: auto;
     border-right: none;
-    border-bottom: 1px solid lightgray;
+    border-bottom: 1px solid var(--color-border);
   }
 
   .sidebar-nav .sidebar-list {
@@ -70,12 +70,12 @@
   padding: 10px 12px;
   border: none;
   border-radius: 6px;
-  background-color: red;
-  color: white;
+  background-color: var(--color-danger);
+  color: var(--color-on-primary);
   cursor: pointer;
   font-size: 15px;
 }
 
 .sidebar .sidebar-logout:hover {
-  background-color: darkred;
+  background-color: var(--color-danger-hover);
 }

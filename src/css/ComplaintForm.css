@@ -4,29 +4,123 @@
   justify-content: center;
   min-height: 100vh;
   padding: 24px;
-  background-color: whitesmoke;
+  background-color: var(--color-background);
 }
 
 .complaint-form-page .complaint-form-card {
   width: 100%;
   max-width: 560px;
   padding: 32px;
-  border: 1px solid lightgray;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background-color: white;
-  box-shadow: 0 2px 10px lightgray;
+  background-color: var(--color-surface);
+  box-shadow: 0 2px 10px var(--color-shadow);
 }
 
 .complaint-form-card h1 {
   margin: 0 0 20px;
   font-size: 26px;
   text-align: center;
-  color: black;
+  color: var(--color-text);
+}
+
+.complaint-form-card .complaint-form-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.complaint-form-steps .complaint-form-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-muted);
+  text-align: center;
+}
+
+.complaint-form-step .complaint-form-step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  font-weight: 600;
+}
+
+.complaint-form-step .complaint-form-step-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.complaint-form-steps .complaint-form-step.active {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+  background-color: var(--color-accent-soft);
+}
+
+.complaint-form-step.active .complaint-form-step-number {
+  border-color: var(--color-accent);
+  color: var(--color-on-primary);
+  background-color: var(--color-accent);
+}
+
+.complaint-form-steps .complaint-form-step.completed {
+  border-color: var(--color-success-border);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+}
+
+.complaint-form-step.completed .complaint-form-step-number {
+  border-color: var(--color-success-border);
+  color: var(--color-success-text);
+}
+
+.complaint-form-card .complaint-form-progress {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  text-align: center;
 }
 
 .complaint-form-card .complaint-form {
   display: flex;
   flex-direction: column;
+}
+
+.complaint-form .complaint-form-placeholder {
+  padding: 20px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 8px;
+  margin-bottom: 16px;
+  background-color: var(--color-surface-muted);
+}
+
+.complaint-form-placeholder h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: var(--color-text);
+}
+
+.complaint-form-placeholder p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.complaint-form .complaint-form-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
 }
 
 .complaint-form .location-picker {
@@ -43,23 +137,23 @@
 .form-group .form-label {
   font-size: 14px;
   font-weight: 600;
-  color: black;
+  color: var(--color-text);
 }
 
 .form-group .form-field {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid gray;
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
   font: inherit;
-  color: black;
-  background-color: white;
+  color: var(--color-text);
+  background-color: var(--color-surface);
 }
 
 .form-group .form-field:focus {
-  outline: 2px solid blue;
+  outline: 2px solid var(--color-focus);
   outline-offset: 1px;
-  border-color: blue;
+  border-color: var(--color-accent);
 }
 
 .form-group textarea.form-field {
@@ -69,25 +163,53 @@
 
 .complaint-form .complaint-form-status {
   margin: 0 0 12px;
-  color: blue;
+  color: var(--color-accent);
 }
 
 .complaint-form .complaint-form-error {
   margin: 0 0 12px;
   padding: 10px 12px;
-  border: 1px solid red;
+  border: 1px solid var(--color-danger-border);
   border-radius: 6px;
-  color: red;
-  background-color: white;
+  color: var(--color-danger-text);
+  background-color: var(--color-surface);
 }
 
 .complaint-form .complaint-form-success {
   margin: 0 0 12px;
   padding: 10px 12px;
-  border: 1px solid green;
+  border: 1px solid var(--color-success-border);
   border-radius: 6px;
-  color: darkgreen;
-  background-color: white;
+  color: var(--color-success-text);
+  background-color: var(--color-surface);
+}
+
+.complaint-form .complaint-form-attribution {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.complaint-form-attribution a {
+  color: var(--color-accent);
+}
+
+.complaint-form-attribution a:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+
+.complaint-form-confirm-message {
+  margin: 0 0 20px;
+  color: var(--color-text);
+}
+
+.complaint-form-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
 }
 
 @media (max-width: 480px) {
@@ -97,5 +219,25 @@
 
   .complaint-form-page .complaint-form-card {
     padding: 20px;
+  }
+
+  .complaint-form-card .complaint-form-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .complaint-form .complaint-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .complaint-form-actions .btn {
+    width: 100%;
+  }
+
+  .complaint-form-confirm-actions {
+    flex-direction: column-reverse;
+  }
+
+  .complaint-form-confirm-actions .btn {
+    width: 100%;
   }
 }

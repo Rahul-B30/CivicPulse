@@ -78,7 +78,7 @@ function LocationPicker({ onLocationSelect }) {
       </button>
 
       {loading && (
-        <p className="location-picker-loading">
+        <p className="location-picker-loading" role="status">
           Getting your current location...
         </p>
       )}
@@ -90,7 +90,7 @@ function LocationPicker({ onLocationSelect }) {
       )}
 
       {latitude !== null && longitude !== null && (
-        <div className="location-picker-coordinates">
+        <div className="location-picker-coordinates" role="status">
           <p>
             Latitude: <strong>{latitude}</strong>
           </p>

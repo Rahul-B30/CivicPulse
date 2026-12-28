@@ -4,17 +4,17 @@
   gap: 6px;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid lightgray;
+  border-top: 1px solid var(--color-border);
 }
 
 .officer-complaint-status .officer-complaint-status-current {
   margin: 0;
   font-size: 12px;
-  color: black;
+  color: var(--color-text);
 }
 
 .officer-complaint-status-current strong {
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .officer-complaint-status .officer-complaint-status-form {
@@ -26,28 +26,28 @@
 .officer-complaint-status-form .officer-complaint-status-label {
   font-size: 12px;
   font-weight: 600;
-  color: black;
+  color: var(--color-text);
 }
 
 .officer-complaint-status-form .officer-complaint-status-select {
   width: 100%;
   padding: 4px 6px;
-  border: 1px solid gray;
+  border: 1px solid var(--color-border-strong);
   border-radius: 4px;
   font: inherit;
   font-size: 12px;
-  color: black;
-  background-color: white;
+  color: var(--color-text);
+  background-color: var(--color-surface);
 }
 
 .officer-complaint-status-form .officer-complaint-status-select:focus {
-  outline: 2px solid blue;
+  outline: 2px solid var(--color-focus);
   outline-offset: 1px;
-  border-color: blue;
+  border-color: var(--color-accent);
 }
 
 .officer-complaint-status-form .officer-complaint-status-select:disabled {
-  background-color: lightgray;
+  background-color: var(--color-surface-disabled);
   cursor: not-allowed;
 }
 
@@ -59,25 +59,25 @@
 }
 
 .officer-complaint-status-form .btn:disabled {
-  background-color: lightgray;
-  color: gray;
+  background-color: var(--color-surface-disabled);
+  color: var(--color-text-muted);
   cursor: not-allowed;
 }
 
 .officer-complaint-status .officer-complaint-status-saving {
   margin: 0;
   font-size: 12px;
-  color: gray;
+  color: var(--color-text-muted);
 }
 
 .officer-complaint-status .officer-complaint-status-success {
   margin: 0;
   font-size: 12px;
-  color: darkgreen;
+  color: var(--color-success-text);
 }
 
 .officer-complaint-status .officer-complaint-status-error {
   margin: 0;
   font-size: 12px;
-  color: red;
+  color: var(--color-danger-text);
 }

@@ -75,7 +75,11 @@ function Login() {
             required
           />
 
-          {errorMessage && <p className="login-error">{errorMessage}</p>}
+          {errorMessage && (
+            <p className="login-error" role="alert">
+              {errorMessage}
+            </p>
+          )}
 
           <Button type="submit">Login</Button>
         </form>
