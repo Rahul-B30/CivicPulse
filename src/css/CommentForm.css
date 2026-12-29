@@ -1,0 +1,58 @@
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.comment-form .comment-form-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.comment-form-field-group .comment-form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.comment-form-field-group .comment-form-textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  resize: vertical;
+}
+
+.comment-form-textarea:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+  border-color: var(--color-accent);
+}
+
+.comment-form-textarea[aria-invalid='true'] {
+  border-color: var(--color-danger-border);
+}
+
+.comment-form-textarea:disabled {
+  background-color: var(--color-surface-disabled);
+}
+
+.comment-form .comment-form-error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-danger-text);
+}
+
+.comment-form .comment-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}

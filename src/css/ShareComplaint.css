@@ -1,0 +1,31 @@
+.share-complaint {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.share-complaint .share-complaint-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.share-complaint .share-complaint-success {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-success-text);
+}
+
+.share-complaint .share-complaint-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-danger-border);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--color-danger-text);
+  background-color: var(--color-danger-background);
+  overflow-wrap: anywhere;
+}

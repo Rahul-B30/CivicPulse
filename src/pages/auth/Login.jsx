@@ -1,15 +1,68 @@
 import { useState, useContext } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { useLocation, useNavigate, Link } from 'react-router-dom'
 import { AuthContext } from '../../context/AuthContext'
 import Input from '../../components/common/Input'
 import Button from '../../components/common/Button'
 import '../../css/Login.css'
+
+function getSafeRedirectPath(locationState) {
+  if (!locationState || typeof locationState !== 'object') {
+    return ''
+  }
+
+  let from = locationState.from
+
+  if (!from || typeof from !== 'object') {
+    return ''
+  }
+
+  let pathname = typeof from.pathname === 'string' ? from.pathname : ''
+  let search = typeof from.search === 'string' ? from.search : ''
+  let hash = typeof from.hash === 'string' ? from.hash : ''
+  let allowedPathPrefixes = [
+    '/dashboard',
+    '/complaints',
+    '/notifications',
+    '/settings',
+    '/admin',
+    '/officer',
+  ]
+
+  if (
+    pathname === '' ||
+    !pathname.startsWith('/') ||
+    pathname.startsWith('//') ||
+    pathname.includes('\\') ||
+    pathname.includes('://')
+  ) {
+    return ''
+  }
+
+  let isAllowedPath = allowedPathPrefixes.some((prefix) => {
+    return pathname === prefix || pathname.startsWith(`${prefix}/`)
+  })
+
+  if (!isAllowedPath) {
+    return ''
+  }
+
+  if (search !== '' && !search.startsWith('?')) {
+    return ''
+  }
+
+  if (hash !== '' && !hash.startsWith('#')) {
+    return ''
+  }
+
+  return `${pathname}${search}${hash}`
+}
 
 function Login() {
   let { user, login, isAuthenticated } = useContext(AuthContext)
   let [email, setEmail] = useState('')
   let [password, setPassword] = useState('')
   let [errorMessage, setErrorMessage] = useState('')
+  let location = useLocation()
   let navigate = useNavigate()
 
   let roleRoutes = {
@@ -26,6 +79,13 @@ function Login() {
 
     if (!result.success) {
       setErrorMessage(result.error)
+      return
+    }
+
+    let safeRedirectPath = getSafeRedirectPath(location.state)
+
+    if (safeRedirectPath !== '') {
+      navigate(safeRedirectPath, { replace: true })
       return
     }
 

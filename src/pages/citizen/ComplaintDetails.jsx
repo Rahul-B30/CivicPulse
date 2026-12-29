@@ -5,10 +5,21 @@ import api from '../../services/api.js'
 import Button from '../../components/common/Button'
 import Card from '../../components/common/Card'
 import Input from '../../components/common/Input'
+import BookmarkButton from '../../features/complaints/BookmarkButton.jsx'
+import CommentList from '../../features/complaints/CommentList.jsx'
+import RelatedComplaints from '../../features/complaints/RelatedComplaints.jsx'
+import ShareComplaint from '../../features/complaints/ShareComplaint.jsx'
+import UpvoteButton from '../../features/complaints/UpvoteButton.jsx'
 import '../../css/ComplaintDetails.css'
 
 function ComplaintDetails() {
   let { id } = useParams()
+
+  return <ComplaintDetailsContent key={String(id ?? '')} complaintId={id} />
+}
+
+function ComplaintDetailsContent({ complaintId }) {
+  let id = complaintId
   let navigate = useNavigate()
   let { user } = useContext(AuthContext)
   let [complaint, setComplaint] = useState(null)
@@ -26,9 +37,15 @@ function ComplaintDetails() {
   let [actionError, setActionError] = useState('')
 
   useEffect(() => {
+    let isActive = true
+
     api
       .get(`/complaints/${id}`)
       .then((response) => {
+        if (!isActive) {
+          return
+        }
+
         if (!response.data) {
           setNotFound(true)
         } else {
@@ -38,6 +55,10 @@ function ComplaintDetails() {
         setLoading(false)
       })
       .catch((requestError) => {
+        if (!isActive) {
+          return
+        }
+
         if (requestError.response && requestError.response.status === 404) {
           setNotFound(true)
         } else {
@@ -45,6 +66,10 @@ function ComplaintDetails() {
         }
         setLoading(false)
       })
+
+    return () => {
+      isActive = false
+    }
   }, [id])
 
   let isOwner =
@@ -165,7 +190,7 @@ function ComplaintDetails() {
         <div>
           <h1>Complaint Details</h1>
           <p className="complaint-details-subtitle">
-            View the full details of your complaint.
+            View the full details of this complaint and community activity.
           </p>
         </div>
         <Link to="/complaints" className="details-back-link">
@@ -201,14 +226,6 @@ function ComplaintDetails() {
         <Card className="complaint-details-message">
           <p className="details-message-text" role="alert">
             Complaint not found.
-          </p>
-        </Card>
-      )}
-
-      {!loading && !error && !notFound && complaint && !isOwner && (
-        <Card className="complaint-details-message">
-          <p className="details-message-text" role="alert">
-            Access denied. You can only view your own complaints.
           </p>
         </Card>
       )}
@@ -308,12 +325,16 @@ function ComplaintDetails() {
         </Card>
       )}
 
-      {!loading && !error && !notFound && complaint && isOwner && !isEditing && (
+      {!loading && !error && !notFound && complaint && !isEditing && (
         <Card title={complaint.title} className="complaint-details-card">
           <dl className="complaint-details-list">
             <div className="detail-row">
               <dt>Complaint ID</dt>
               <dd>{complaint.id}</dd>
+            </div>
+            <div className="detail-row">
+              <dt>Category</dt>
+              <dd>{complaint.category}</dd>
             </div>
             <div className="detail-row">
               <dt>Title</dt>
@@ -324,36 +345,69 @@ function ComplaintDetails() {
               <dd className="detail-description">{complaint.description}</dd>
             </div>
             <div className="detail-row">
-              <dt>Category</dt>
-              <dd>{complaint.category}</dd>
-            </div>
-            <div className="detail-row">
               <dt>Priority</dt>
               <dd>{complaint.priority}</dd>
-            </div>
-            <div className="detail-row">
-              <dt>Status</dt>
-              <dd>{complaint.status}</dd>
             </div>
             <div className="detail-row">
               <dt>Location / Address</dt>
               <dd>{complaint.location || 'Not provided'}</dd>
             </div>
+            <div className="detail-row">
+              <dt>Status</dt>
+              <dd>{complaint.status}</dd>
+            </div>
           </dl>
 
-          <div className="complaint-details-actions">
-            <Button onClick={handleStartEdit} disabled={actionLoading}>
-              Edit Complaint
-            </Button>
-            <Button
-              variant="danger"
-              onClick={handleDelete}
-              disabled={actionLoading}
-            >
-              {actionLoading ? 'Deleting...' : 'Delete Complaint'}
-            </Button>
-          </div>
+          <UpvoteButton
+            key={`upvote-${String(complaint.id ?? id)}`}
+            complaintId={String(complaint.id ?? id)}
+            votes={complaint.votes}
+            upvotedBy={complaint.upvotedBy}
+            user={user}
+          />
+
+          <BookmarkButton
+            key={`bookmark-${String(complaint.id ?? id)}:${
+              user && user.id !== null && user.id !== undefined
+                ? String(user.id)
+                : ''
+            }`}
+            complaintId={String(complaint.id ?? id)}
+            user={user}
+          />
+
+          <ShareComplaint
+            key={`share-${String(complaint.id ?? id)}`}
+            complaintId={String(complaint.id ?? id)}
+          />
+
+          {isOwner && (
+            <div className="complaint-details-actions">
+              <Button onClick={handleStartEdit} disabled={actionLoading}>
+                Edit Complaint
+              </Button>
+              <Button
+                variant="danger"
+                onClick={handleDelete}
+                disabled={actionLoading}
+              >
+                {actionLoading ? 'Deleting...' : 'Delete Complaint'}
+              </Button>
+            </div>
+          )}
         </Card>
+      )}
+
+      {!loading && !error && !notFound && complaint && (
+        <CommentList complaintId={String(complaint.id ?? id)} />
+      )}
+
+      {!loading && !error && !notFound && complaint && (
+        <RelatedComplaints
+          key={`related-${String(complaint.id ?? id)}`}
+          complaintId={String(complaint.id ?? id)}
+          category={complaint.category}
+        />
       )}
     </section>
   )

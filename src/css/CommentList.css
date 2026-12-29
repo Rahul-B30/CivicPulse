@@ -1,0 +1,45 @@
+.comment-list-card {
+  margin-top: 20px;
+}
+
+.comment-list-card .comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.comment-list .comment-list-status {
+  margin: 0;
+  color: var(--color-accent);
+}
+
+.comment-list .comment-list-error {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--color-danger-border);
+  border-radius: 6px;
+  color: var(--color-danger-text);
+  background-color: var(--color-danger-background);
+}
+
+.comment-list .comment-list-empty {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-muted);
+}
+
+.comment-list .comment-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comment-list-items .comment-list-entry {
+  margin: 0;
+}

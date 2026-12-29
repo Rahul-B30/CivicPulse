@@ -1,0 +1,95 @@
+.related-complaints-card {
+  margin-top: 20px;
+}
+
+.related-complaints-card .related-complaints {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.related-complaints .related-complaints-status {
+  margin: 0;
+  color: var(--color-accent);
+}
+
+.related-complaints .related-complaints-error {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--color-danger-border);
+  border-radius: 6px;
+  color: var(--color-danger-text);
+  background-color: var(--color-danger-background);
+}
+
+.related-complaints .related-complaints-empty {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-muted);
+}
+
+.related-complaints .related-complaints-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.related-complaints-list .related-complaints-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background-color: var(--color-surface-muted);
+}
+
+.related-complaints-item .related-complaint-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.related-complaint-details .related-complaint-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.related-complaint-details .related-complaint-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.related-complaints-item .related-complaint-link {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.related-complaints-item .related-complaint-link:hover {
+  color: var(--color-accent-hover);
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .related-complaints-list .related-complaints-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,43 @@
+.bookmark-control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.bookmark-control .bookmark-control-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.bookmark-control-main .bookmark-control-status {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-success-text);
+}
+
+.bookmark-control-main .bookmark-control-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.bookmark-control .bookmark-control-error-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.bookmark-control .bookmark-control-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-danger-border);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--color-danger-text);
+  background-color: var(--color-danger-background);
+}

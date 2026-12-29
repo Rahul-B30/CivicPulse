@@ -100,11 +100,38 @@
   white-space: pre-line;
 }
 
+.complaint-details-card .card-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.complaint-details-card .card-body .complaint-details-list,
+.complaint-details-card .card-body .complaint-edit-form {
+  flex: 1 0 100%;
+}
+
+.complaint-details-card .card-body .upvote-control,
+.complaint-details-card .card-body .bookmark-control,
+.complaint-details-card .card-body .share-complaint {
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.complaint-details-card .card-body .upvote-control-main {
+  flex-wrap: nowrap;
+}
+
 .complaint-details-card .complaint-details-actions {
   display: flex;
   flex-wrap: wrap;
+  flex: 1 0 100%;
   gap: 12px;
-  margin-top: 20px;
+  margin-top: 8px;
 }
 
 .complaint-details-card .complaint-edit-form {

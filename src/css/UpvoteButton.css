@@ -1,0 +1,41 @@
+.upvote-control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.upvote-control .upvote-control-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.upvote-control-main .upvote-control-count {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.upvote-control.upvote-control--active .upvote-control-count {
+  color: var(--color-success-text);
+}
+
+.upvote-control .upvote-control-status {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-success-text);
+}
+
+.upvote-control .upvote-control-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-danger-border);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--color-danger-text);
+  background-color: var(--color-danger-background);
+}
