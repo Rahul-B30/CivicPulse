@@ -79,12 +79,61 @@
   border-color: var(--color-accent);
 }
 
-.complaint-list-page #categoryFilter {
-  padding-left: 6px;
-  padding-right: 6px;
-  text-align: left;
-  letter-spacing: normal;
-  word-spacing: normal;
+.complaint-filters .filter-group--categories {
+  display: block;
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.filter-group--categories .filter-label {
+  display: block;
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.category-filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.category-filter-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+.category-filter-option:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.category-filter-option input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.category-filter-option input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.category-filter-actions .btn {
+  padding: 6px 12px;
+  font-size: 14px;
 }
 
 .complaint-filters .filter-actions .btn {
@@ -100,10 +149,62 @@
   color: var(--color-text-muted);
 }
 
+.complaint-list-page .complaint-view-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.complaint-view-toggle .complaint-view-toggle-button {
+  padding: 8px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+.complaint-view-toggle .complaint-view-toggle-button:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.complaint-view-toggle .complaint-view-toggle-button--active {
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
+}
+
+.complaint-view-toggle .complaint-view-toggle-button--active:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.complaint-view-toggle .complaint-view-toggle-button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 .complaint-list-page .complaint-list {
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
+}
+
+.complaint-list-page .complaint-list--list {
+  grid-template-columns: 1fr;
+}
+
+.complaint-list-page .complaint-list--grid {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.complaint-list--grid .complaint-card {
+  min-width: 0;
 }
 
 .complaint-list .complaint-card .complaint-meta {
@@ -141,6 +242,58 @@
   text-decoration: none;
 }
 
+.complaint-list-page .complaint-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.complaint-pagination .complaint-pagination-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.complaint-pagination .complaint-pagination-actions .btn {
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+.complaint-pagination .complaint-pagination-actions .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.complaint-pagination .complaint-pagination-actions .btn:disabled:hover {
+  background-color: var(--color-surface);
+}
+
+.complaint-pagination .complaint-pagination-actions .btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.complaint-pagination .complaint-pagination-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.complaint-pagination-summary .complaint-pagination-page {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
 @media (max-width: 900px) {
   .complaint-list-page .complaint-filters {
     grid-template-columns: 1fr 1fr;
@@ -162,5 +315,27 @@
 
   .complaint-list-page .complaint-filters {
     grid-template-columns: 1fr;
+  }
+
+  .complaint-list-page .complaint-view-toggle {
+    justify-content: flex-start;
+  }
+
+  .complaint-list-page .complaint-list--grid {
+    grid-template-columns: 1fr;
+  }
+
+  .complaint-list-page .complaint-pagination {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .complaint-pagination .complaint-pagination-actions {
+    justify-content: center;
+  }
+
+  .complaint-pagination .complaint-pagination-summary {
+    justify-content: center;
+    text-align: center;
   }
 }

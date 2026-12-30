@@ -38,12 +38,21 @@ function Dashboard() {
       })
   }, [])
 
+  let citizenComplaints = complaints.filter(
+    (complaint) =>
+      user &&
+      user.id != null &&
+      complaint != null &&
+      complaint.userId != null &&
+      String(complaint.userId) === String(user.id),
+  )
+
   let userName = user?.name || 'Citizen'
-  let totalComplaints = complaints.length
-  let resolvedComplaints = complaints.filter(
+  let totalComplaints = citizenComplaints.length
+  let resolvedComplaints = citizenComplaints.filter(
     (complaint) => complaint.status === 'resolved',
   ).length
-  let pendingComplaints = complaints.filter(
+  let pendingComplaints = citizenComplaints.filter(
     (complaint) => complaint.status !== 'resolved',
   ).length
 
@@ -131,13 +140,13 @@ function Dashboard() {
           <p className="dashboard-error" role="alert">{error}</p>
         )}
 
-        {!loading && !error && complaints.length === 0 && (
+        {!loading && !error && citizenComplaints.length === 0 && (
           <p className="empty-state" role="status">No complaints submitted yet.</p>
         )}
 
-        {!loading && !error && complaints.length > 0 && (
+        {!loading && !error && citizenComplaints.length > 0 && (
           <div className="complaint-list">
-            {complaints.map((complaint) => (
+            {citizenComplaints.map((complaint) => (
               <div className="complaint-item" key={complaint.id}>
                 <h3>{complaint.title}</h3>
                   <p>Category: {complaint.category}</p>

@@ -5,7 +5,7 @@ import api from '../../services/api.js'
 import Button from '../../components/common/Button'
 import Card from '../../components/common/Card'
 import Input from '../../components/common/Input'
-import BookmarkButton from '../../features/complaints/BookmarkButton.jsx'
+import Bookmark from '../../features/complaints/Bookmark.jsx'
 import CommentList from '../../features/complaints/CommentList.jsx'
 import RelatedComplaints from '../../features/complaints/RelatedComplaints.jsx'
 import ShareComplaint from '../../features/complaints/ShareComplaint.jsx'
@@ -366,7 +366,7 @@ function ComplaintDetailsContent({ complaintId }) {
             user={user}
           />
 
-          <BookmarkButton
+          <Bookmark
             key={`bookmark-${String(complaint.id ?? id)}:${
               user && user.id !== null && user.id !== undefined
                 ? String(user.id)

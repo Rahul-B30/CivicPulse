@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import api from '../../services/api.js'
 import Button from '../../components/common/Button.jsx'
-import '../../css/BookmarkButton.css'
+import '../../css/Bookmark.css'
+
+function normalizeBookmarkId(value) {
+  return value === null || value === undefined ? '' : String(value).trim()
+}
 
 function isMatchingBookmark(bookmark, complaintId, userId) {
   return (
@@ -15,22 +19,40 @@ function isMatchingBookmark(bookmark, complaintId, userId) {
   )
 }
 
-function BookmarkButton({ complaintId, user = null }) {
-  let normalizedComplaintId =
-    complaintId === null || complaintId === undefined
-      ? ''
-      : String(complaintId).trim()
-  let normalizedUserId =
-    user && user.id !== null && user.id !== undefined
-      ? String(user.id).trim()
-      : ''
+function getBookmarkRecordDetails(bookmarks) {
+  let bookmarkIds = []
+  let hasUnaddressableBookmark = false
+
+  bookmarks.forEach((bookmark) => {
+    let bookmarkId = normalizeBookmarkId(bookmark && bookmark.id)
+
+    if (bookmarkId === '') {
+      hasUnaddressableBookmark = true
+      return
+    }
+
+    if (!bookmarkIds.includes(bookmarkId)) {
+      bookmarkIds.push(bookmarkId)
+    }
+  })
+
+  return {
+    bookmarkIds,
+    hasUnaddressableBookmark,
+  }
+}
+
+function Bookmark({ complaintId, user = null }) {
+  let normalizedComplaintId = normalizeBookmarkId(complaintId)
+  let normalizedUserId = normalizeBookmarkId(user && user.id)
   let hasValidScope =
     normalizedComplaintId !== '' && normalizedUserId !== ''
   let scopeKey = `${normalizedComplaintId}:${normalizedUserId}`
   let [reloadToken, setReloadToken] = useState(0)
   let [bookmarkState, setBookmarkState] = useState({
     scopeKey: scopeKey,
-    bookmarkId: null,
+    bookmarkIds: [],
+    hasUnaddressableBookmark: false,
     bookmarked: false,
     loading: hasValidScope,
     loadFailed: false,
@@ -39,6 +61,13 @@ function BookmarkButton({ complaintId, user = null }) {
   let [pendingAction, setPendingAction] = useState('')
   let requestPendingRef = useRef(false)
   let stateMatchesScope = bookmarkState.scopeKey === scopeKey
+  let bookmarkIds =
+    stateMatchesScope && Array.isArray(bookmarkState.bookmarkIds)
+      ? bookmarkState.bookmarkIds
+      : []
+  let hasUnaddressableBookmark = stateMatchesScope
+    ? bookmarkState.hasUnaddressableBookmark
+    : false
   let loading = stateMatchesScope ? bookmarkState.loading : hasValidScope
   let loadFailed = stateMatchesScope ? bookmarkState.loadFailed : false
   let bookmarked = stateMatchesScope ? bookmarkState.bookmarked : false
@@ -70,12 +99,7 @@ function BookmarkButton({ complaintId, user = null }) {
     }
 
     api
-      .get('/bookmarks', {
-        params: {
-          complaintId: normalizedComplaintId,
-          userId: normalizedUserId,
-        },
-      })
+      .get('/bookmarks')
       .then((response) => {
         if (!isActive) {
           return
@@ -84,29 +108,20 @@ function BookmarkButton({ complaintId, user = null }) {
         let bookmarkRecords = Array.isArray(response.data)
           ? response.data
           : []
-        let matchingBookmark =
-          bookmarkRecords.find((bookmark) => {
-            return isMatchingBookmark(
-              bookmark,
-              normalizedComplaintId,
-              normalizedUserId,
-            )
-          }) || null
-        let matchingBookmarkId = null
-
-        if (
-          matchingBookmark &&
-          matchingBookmark.id !== null &&
-          matchingBookmark.id !== undefined &&
-          String(matchingBookmark.id).trim() !== ''
-        ) {
-          matchingBookmarkId = matchingBookmark.id
-        }
+        let matchingBookmarks = bookmarkRecords.filter((bookmark) => {
+          return isMatchingBookmark(
+            bookmark,
+            normalizedComplaintId,
+            normalizedUserId,
+          )
+        })
+        let recordDetails = getBookmarkRecordDetails(matchingBookmarks)
 
         setBookmarkState({
           scopeKey: scopeKey,
-          bookmarkId: matchingBookmarkId,
-          bookmarked: Boolean(matchingBookmark),
+          bookmarkIds: recordDetails.bookmarkIds,
+          hasUnaddressableBookmark: recordDetails.hasUnaddressableBookmark,
+          bookmarked: matchingBookmarks.length > 0,
           loading: false,
           loadFailed: false,
           errorMessage: '',
@@ -119,7 +134,8 @@ function BookmarkButton({ complaintId, user = null }) {
 
         setBookmarkState({
           scopeKey: scopeKey,
-          bookmarkId: null,
+          bookmarkIds: [],
+          hasUnaddressableBookmark: false,
           bookmarked: false,
           loading: false,
           loadFailed: true,
@@ -146,7 +162,8 @@ function BookmarkButton({ complaintId, user = null }) {
     if (!hasValidScope) {
       setBookmarkState({
         scopeKey: scopeKey,
-        bookmarkId: null,
+        bookmarkIds: [],
+        hasUnaddressableBookmark: false,
         bookmarked: false,
         loading: false,
         loadFailed: false,
@@ -159,19 +176,15 @@ function BookmarkButton({ complaintId, user = null }) {
     let baseBookmarked = baseStateMatchesScope
       ? bookmarkState.bookmarked
       : false
-    let baseBookmarkId = baseStateMatchesScope
-      ? bookmarkState.bookmarkId
-      : null
+    let baseBookmarkIds = bookmarkIds
+    let baseHasUnaddressableBookmark = hasUnaddressableBookmark
 
     if (baseBookmarked) {
-      if (
-        baseBookmarkId === null ||
-        baseBookmarkId === undefined ||
-        String(baseBookmarkId).trim() === ''
-      ) {
+      if (baseBookmarkIds.length === 0) {
         setBookmarkState({
           scopeKey: scopeKey,
-          bookmarkId: null,
+          bookmarkIds: [],
+          hasUnaddressableBookmark: baseHasUnaddressableBookmark,
           bookmarked: true,
           loading: false,
           loadFailed: false,
@@ -181,50 +194,82 @@ function BookmarkButton({ complaintId, user = null }) {
         return
       }
 
-      let bookmarkIdToDelete = String(baseBookmarkId)
-      let previousState = {
-        scopeKey: scopeKey,
-        bookmarkId: baseBookmarkId,
-        bookmarked: true,
-        loading: false,
-        loadFailed: false,
-        errorMessage: '',
-      }
+      let bookmarkIdsToDelete = baseBookmarkIds.slice()
 
       requestPendingRef.current = true
       setPendingAction('removing')
       setBookmarkState({
         scopeKey: scopeKey,
-        bookmarkId: null,
+        bookmarkIds: [],
+        hasUnaddressableBookmark: false,
         bookmarked: false,
         loading: false,
         loadFailed: false,
         errorMessage: '',
       })
 
-      api
-        .delete(`/bookmarks/${bookmarkIdToDelete}`)
-        .then(() => {
-          requestPendingRef.current = false
-          setPendingAction('')
+      Promise.all(
+        bookmarkIdsToDelete.map((bookmarkIdToDelete) =>
+          api
+            .delete(`/bookmarks/${bookmarkIdToDelete}`)
+            .then(() => {
+              return {
+                bookmarkId: bookmarkIdToDelete,
+                deleted: true,
+              }
+            })
+            .catch(() => {
+              return {
+                bookmarkId: bookmarkIdToDelete,
+                deleted: false,
+              }
+            }),
+        ),
+      ).then((deleteResults) => {
+        let failedBookmarkIds = deleteResults
+          .filter((result) => !result.deleted)
+          .map((result) => result.bookmarkId)
+
+        requestPendingRef.current = false
+        setPendingAction('')
+
+        if (failedBookmarkIds.length > 0) {
           setBookmarkState({
             scopeKey: scopeKey,
-            bookmarkId: null,
-            bookmarked: false,
+            bookmarkIds: failedBookmarkIds,
+            hasUnaddressableBookmark: baseHasUnaddressableBookmark,
+            bookmarked: true,
             loading: false,
             loadFailed: false,
-            errorMessage: '',
+            errorMessage: 'Unable to remove bookmark. Please try again.',
           })
-        })
-        .catch(() => {
-          requestPendingRef.current = false
-          setPendingAction('')
+          return
+        }
+
+        if (baseHasUnaddressableBookmark) {
           setBookmarkState({
-            ...previousState,
+            scopeKey: scopeKey,
+            bookmarkIds: [],
+            hasUnaddressableBookmark: true,
+            bookmarked: true,
+            loading: false,
+            loadFailed: false,
             errorMessage:
-              'Unable to remove bookmark. Please try again.',
+              'Unable to remove this bookmark because its record ID is missing.',
           })
+          return
+        }
+
+        setBookmarkState({
+          scopeKey: scopeKey,
+          bookmarkIds: [],
+          hasUnaddressableBookmark: false,
+          bookmarked: false,
+          loading: false,
+          loadFailed: false,
+          errorMessage: '',
         })
+      })
       return
     }
 
@@ -236,7 +281,8 @@ function BookmarkButton({ complaintId, user = null }) {
     }
     let previousState = {
       scopeKey: scopeKey,
-      bookmarkId: null,
+      bookmarkIds: baseBookmarkIds,
+      hasUnaddressableBookmark: baseHasUnaddressableBookmark,
       bookmarked: false,
       loading: false,
       loadFailed: false,
@@ -247,7 +293,8 @@ function BookmarkButton({ complaintId, user = null }) {
     setPendingAction('adding')
     setBookmarkState({
       scopeKey: scopeKey,
-      bookmarkId: null,
+      bookmarkIds: [],
+      hasUnaddressableBookmark: false,
       bookmarked: true,
       loading: false,
       loadFailed: false,
@@ -261,17 +308,14 @@ function BookmarkButton({ complaintId, user = null }) {
           response && response.data && typeof response.data === 'object'
             ? response.data
             : {}
-        let savedBookmarkId =
-          responseData.id !== null && responseData.id !== undefined
-            ? String(responseData.id).trim()
-            : ''
+        let savedBookmarkId = normalizeBookmarkId(responseData.id)
 
         requestPendingRef.current = false
         setPendingAction('')
         setBookmarkState({
           scopeKey: scopeKey,
-          bookmarkId:
-            savedBookmarkId !== '' ? savedBookmarkId : null,
+          bookmarkIds: savedBookmarkId !== '' ? [savedBookmarkId] : [],
+          hasUnaddressableBookmark: savedBookmarkId === '',
           bookmarked: true,
           loading: false,
           loadFailed: false,
@@ -299,7 +343,8 @@ function BookmarkButton({ complaintId, user = null }) {
 
     setBookmarkState({
       scopeKey: scopeKey,
-      bookmarkId: null,
+      bookmarkIds: [],
+      hasUnaddressableBookmark: false,
       bookmarked: false,
       loading: true,
       loadFailed: false,
@@ -377,4 +422,4 @@ function BookmarkButton({ complaintId, user = null }) {
   )
 }
 
-export default BookmarkButton
+export default Bookmark
