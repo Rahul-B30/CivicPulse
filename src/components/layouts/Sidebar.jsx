@@ -4,7 +4,7 @@ import { AuthContext } from '../../context/AuthContext.jsx'
 import '../../css/Sidebar.css'
 
 function Sidebar() {
-  let { user, logout } = useContext(AuthContext)
+  let { user } = useContext(AuthContext)
 
   let citizenLinks = [
     { label: 'Dashboard', path: '/dashboard' },
@@ -50,7 +50,6 @@ function Sidebar() {
           ))}
         </ul>
       </nav>
-      <button className="sidebar-logout" onClick={logout}>Logout</button>
     </aside>
   )
 }

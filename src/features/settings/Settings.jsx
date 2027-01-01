@@ -1,9 +1,13 @@
 import { useContext } from 'react'
 import DashboardLayout from '../../components/layouts/DashboardLayout'
 import { ThemeContext } from '../../context/ThemeContext.jsx'
-import ProfileForm from './ProfileForm'
 import NotificationPreferencesForm from './NotificationPreferencesForm'
 import '../../css/Settings.css'
+
+let THEME_OPTIONS = [
+  { label: 'Light', value: 'light' },
+  { label: 'Dark', value: 'dark' },
+]
 
 function Settings() {
   let { theme, changeTheme } = useContext(ThemeContext)
@@ -24,40 +28,35 @@ function Settings() {
 
         <section className="settings-section">
           <h2 className="settings-section-title">Appearance</h2>
-          <div className="settings-theme-control">
-            <label className="settings-theme-label" htmlFor="themeSelect">
-              Theme
-            </label>
-            <select
-              id="themeSelect"
-              className="settings-theme-select"
-              value={theme}
-              onChange={handleThemeChange}
-            >
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-            </select>
-            <p className="settings-theme-current">
-              Current theme: {theme === 'dark' ? 'Dark' : 'Light'}
-            </p>
-          </div>
-        </section>
-
-        <section className="settings-section">
-          <h2 className="settings-section-title">Profile</h2>
-          <ProfileForm />
+          <fieldset className="settings-theme-control">
+            <legend className="settings-theme-label">Theme</legend>
+            <div className="settings-theme-options">
+              {THEME_OPTIONS.map((option) => (
+                <label
+                  key={option.value}
+                  className="settings-theme-option"
+                  htmlFor={`theme-${option.value}`}
+                >
+                  <input
+                    id={`theme-${option.value}`}
+                    type="radio"
+                    name="theme"
+                    value={option.value}
+                    checked={theme === option.value}
+                    onChange={handleThemeChange}
+                  />
+                  <span className="settings-theme-option-label">
+                    {option.label}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
         </section>
 
         <section className="settings-section">
           <h2 className="settings-section-title">Notification Preferences</h2>
           <NotificationPreferencesForm />
-        </section>
-
-        <section className="settings-section">
-          <h2 className="settings-section-title">Accessibility</h2>
-          <p className="settings-section-placeholder">
-            Accessibility settings will be available soon.
-          </p>
         </section>
       </section>
     </DashboardLayout>

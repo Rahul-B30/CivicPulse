@@ -65,17 +65,3 @@
     gap: 8px;
   }
 }
-.sidebar .sidebar-logout {
-  margin-top: 20px;
-  padding: 10px 12px;
-  border: none;
-  border-radius: 6px;
-  background-color: var(--color-danger);
-  color: var(--color-on-primary);
-  cursor: pointer;
-  font-size: 15px;
-}
-
-.sidebar .sidebar-logout:hover {
-  background-color: var(--color-danger-hover);
-}

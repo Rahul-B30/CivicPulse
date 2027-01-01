@@ -17,6 +17,7 @@ import AdminAnalytics from './pages/admin/AdminAnalytics.jsx'
 import OfficerDashboard from './pages/officer/OfficerDashboard.jsx'
 import OfficerComplaints from './pages/officer/OfficerComplaints.jsx'
 import OfficerUpdateStatus from './pages/officer/OfficerUpdateStatus.jsx'
+import Profile from './pages/profile/Profile.jsx'
 import Notifications from './features/notifications/Notifications.jsx'
 import Settings from './features/settings/Settings.jsx'
 import './App.css'
@@ -74,6 +75,7 @@ function App() {
                     />
                   }
                 >
+                  <Route path="/profile" element={<Profile />} />
                   <Route path="/notifications" element={<Notifications />} />
                   <Route path="/settings" element={<Settings />} />
                 </Route>

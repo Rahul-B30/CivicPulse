@@ -4,13 +4,18 @@ import Input from '../../components/common/Input'
 import Button from '../../components/common/Button'
 import '../../css/ProfileForm.css'
 
-function ProfileForm() {
+function ProfileForm({ onCancel, onUpdateStart, onProfileUpdated }) {
   let { user, updateProfile } = useContext(AuthContext)
   let [name, setName] = useState(user?.name || '')
   let [email, setEmail] = useState(user?.email || '')
   let [errorMessage, setErrorMessage] = useState('')
-  let [successMessage, setSuccessMessage] = useState('')
   let [isSaving, setIsSaving] = useState(false)
+
+  let handleCancelClick = () => {
+    if (typeof onCancel === 'function') {
+      onCancel()
+    }
+  }
 
   let handleSubmit = (event) => {
     event.preventDefault()
@@ -23,7 +28,10 @@ function ProfileForm() {
     let normalizedEmail = email.trim().toLowerCase()
 
     setErrorMessage('')
-    setSuccessMessage('')
+
+    if (typeof onUpdateStart === 'function') {
+      onUpdateStart()
+    }
 
     if (!trimmedName || !normalizedEmail) {
       setErrorMessage('Name and email are required.')
@@ -42,7 +50,10 @@ function ProfileForm() {
 
       setName(result.user.name)
       setEmail(result.user.email)
-      setSuccessMessage('Profile updated successfully.')
+
+      if (typeof onProfileUpdated === 'function') {
+        onProfileUpdated(result.user)
+      }
     } finally {
       setIsSaving(false)
     }
@@ -51,7 +62,7 @@ function ProfileForm() {
   return (
     <form className="profile-form" onSubmit={handleSubmit}>
       <Input
-        label="Full Name"
+        label="Name"
         type="text"
         name="profileName"
         value={name}
@@ -70,25 +81,27 @@ function ProfileForm() {
         required
       />
 
-      <div className="profile-form-role">
-        <span className="profile-form-role-label">Role</span>
-        <span className="profile-form-role-value">{user?.role || 'Unknown'}</span>
-      </div>
-
       {errorMessage && (
         <p className="profile-form-error" role="alert">
           {errorMessage}
         </p>
       )}
-      {successMessage && (
-        <p className="profile-form-success" role="status">
-          {successMessage}
-        </p>
-      )}
 
-      <Button type="submit" disabled={isSaving}>
-        {isSaving ? 'Saving...' : 'Save Changes'}
-      </Button>
+      <div className="profile-form-actions">
+        <Button type="submit" disabled={isSaving}>
+          {isSaving ? 'Saving...' : 'Save Changes'}
+        </Button>
+        {onCancel && (
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={handleCancelClick}
+            disabled={isSaving}
+          >
+            Cancel
+          </Button>
+        )}
+      </div>
     </form>
   )
 }

@@ -45,6 +45,12 @@
   background-color: var(--color-surface);
 }
 
+.profile-form .profile-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .profile-form .btn {
   align-self: flex-start;
 }
